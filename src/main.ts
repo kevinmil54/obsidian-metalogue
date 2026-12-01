@@ -88,7 +88,7 @@ function openExternal(url: string) {
 const citationCommandIDPrefix = 'zdc-';
 const exportCommandIDPrefix = 'zdc-exp-';
 
-// Plugins whose Zotero settings Second Reader imports on first run, in order
+// Plugins whose Zotero settings Scriptorium imports on first run, in order
 // of preference: the community Zotero Integration plugin students set up
 // before, then the short-lived Nota Bene fork.
 const LEGACY_ZOTERO_PLUGIN_IDS = [
@@ -202,7 +202,7 @@ export default class ZoteroConnector extends Plugin {
           new Notice('Open your syllabus and use the packaging link under the week you want.');
         } else {
           packageWeek(this.weekPackageHost(), week, syllabus).catch((e) => {
-            console.error('Second Reader: packaging failed', e);
+            console.error('Scriptorium: packaging failed', e);
             new Notice(`Couldn't package the notes: ${errorMessage(e)}`, 10000);
           });
         }
@@ -255,7 +255,7 @@ export default class ZoteroConnector extends Plugin {
         await this.offerTemplateUpgrade('startup');
         await this.offerNamingFix('startup');
       } catch (e) {
-        console.error('Second Reader: startup checks failed', e);
+        console.error('Scriptorium: startup checks failed', e);
       }
     });
 
@@ -518,7 +518,7 @@ export default class ZoteroConnector extends Plugin {
     if (!note) {
       const command = this.syncFormat()?.name ?? 'Literature Note';
       new Notice(
-        `You haven't made the literature note for "${linktext}" yet. Run "Second Reader: ${command}", choose this reading, and then click "open pdf" again.`,
+        `You haven't made the literature note for "${linktext}" yet. Run "Scriptorium: ${command}", choose this reading, and then click "open pdf" again.`,
         12000
       );
       return;
@@ -656,7 +656,7 @@ export default class ZoteroConnector extends Plugin {
         await this.saveSettings();
       }
       new Notice(
-        'No problem — run "Second Reader: Name literature notes by title" whenever you\'re ready.',
+        'No problem — run "Scriptorium: Name literature notes by title" whenever you\'re ready.',
         8000
       );
       return;
@@ -699,10 +699,10 @@ export default class ZoteroConnector extends Plugin {
 
     const reason =
       trigger === 'sync'
-        ? "Your literature-note template is from an earlier version of Second Reader, so syncing can't bring in your Zotero highlights until the template is updated."
+        ? "Your literature-note template is from an earlier version of Scriptorium, so syncing can't bring in your Zotero highlights until the template is updated."
         : upgrades.some((u) => u.missingHighlightImport)
-        ? 'Your literature-note template is from an earlier version of Second Reader. Updating it lets your notes bring in Zotero highlights as quotes with page numbers, and adds an "Open PDF" link and a topics property to each new note.'
-        : 'Your literature-note template is from an earlier version of Second Reader. Updating it adds a topics property to each new note (permanent notes you promote inherit it) and, if missing, an "Open PDF" link so the "open pdf" links in your syllabus can open your own copy of each reading.';
+        ? 'Your literature-note template is from an earlier version of Scriptorium. Updating it lets your notes bring in Zotero highlights as quotes with page numbers, and adds an "Open PDF" link and a topics property to each new note.'
+        : 'Your literature-note template is from an earlier version of Scriptorium. Updating it adds a topics property to each new note (permanent notes you promote inherit it) and, if missing, an "Open PDF" link so the "open pdf" links in your syllabus can open your own copy of each reading.';
 
     if (!(await askToUpgradeTemplates(this.app, upgrades, reason))) {
       if (trigger === 'startup') {
@@ -711,8 +711,8 @@ export default class ZoteroConnector extends Plugin {
       }
       new Notice(
         trigger === 'sync'
-          ? 'Highlights weren\'t synced. Run "Second Reader: Update literature-note template" when you\'re ready, then sync again.'
-          : 'No problem — run "Second Reader: Update literature-note template" whenever you\'re ready.',
+          ? 'Highlights weren\'t synced. Run "Scriptorium: Update literature-note template" when you\'re ready, then sync again.'
+          : 'No problem — run "Scriptorium: Update literature-note template" whenever you\'re ready.',
         8000
       );
       return false;
@@ -766,7 +766,7 @@ export default class ZoteroConnector extends Plugin {
       const el = view.addAction('highlighter', SYNC_BUTTON_LABEL, () => {
         if (view.file) void this.syncHighlights(view.file);
       });
-      el.addClass('second-reader-sync-button');
+      el.addClass('scriptorium-sync-button');
       this.noteHeaderButtons.set(view, el);
     }
   }
@@ -826,7 +826,7 @@ export default class ZoteroConnector extends Plugin {
     try {
       await this.fillZoteroLinks(file);
     } catch (e) {
-      console.error('Second Reader: filling in Zotero links failed', e);
+      console.error('Scriptorium: filling in Zotero links failed', e);
     }
   }
 
@@ -843,12 +843,12 @@ export default class ZoteroConnector extends Plugin {
       try {
         if (await this.fillZoteroLinks(file)) changed++;
       } catch (e) {
-        console.error(`Second Reader: couldn't fill in Zotero links in ${file.path}`, e);
+        console.error(`Scriptorium: couldn't fill in Zotero links in ${file.path}`, e);
       }
     }
     if (changed) {
       new Notice(
-        `Second Reader filled in the Zotero links in ${changed} literature note${changed === 1 ? '' : 's'}. Nothing you wrote was changed.`,
+        `Scriptorium filled in the Zotero links in ${changed} literature note${changed === 1 ? '' : 's'}. Nothing you wrote was changed.`,
         10000
       );
     } else if (fromCommand) {
@@ -895,7 +895,7 @@ export default class ZoteroConnector extends Plugin {
     const format = this.syncFormat();
     if (!format) {
       new Notice(
-        'Set up an import format in the Second Reader settings first.'
+        'Set up an import format in the Scriptorium settings first.'
       );
       return;
     }
@@ -1008,8 +1008,8 @@ export default class ZoteroConnector extends Plugin {
     await this.saveData(this.settings);
     if (added.length) {
       new Notice(
-        `Second Reader set up ${added.join(' and ')}, using APA 7th edition. ` +
-          'You can change them in Settings → Second Reader.',
+        `Scriptorium set up ${added.join(' and ')}, using APA 7th edition. ` +
+          'You can change them in Settings → Scriptorium.',
         10000
       );
     }
@@ -1017,7 +1017,7 @@ export default class ZoteroConnector extends Plugin {
 
   // Students upgrading from the separate Zotero Integration plugin already
   // configured an import format there; copy it over so the upgrade needs no
-  // re-setup. Runs once, and never over formats set up in Second Reader.
+  // re-setup. Runs once, and never over formats set up in Scriptorium.
   async importLegacyZoteroSettings() {
     if (this.settings._importedLegacyZoteroSettings) return;
 
@@ -1037,7 +1037,7 @@ export default class ZoteroConnector extends Plugin {
           ) as Record<string, unknown>;
           // The PDF helper binary lives in the old plugin's folder, so leave
           // its version markers behind and let it download fresh here.
-          // Promote settings are Second Reader's own and must not be replaced.
+          // Promote settings are Scriptorium's own and must not be replaced.
           const zoteroSettings: Record<string, unknown> = { ...legacy };
           for (const key of [
             'exeVersion',
@@ -1051,7 +1051,7 @@ export default class ZoteroConnector extends Plugin {
           importedFrom = id;
           break;
         } catch (e) {
-          console.error(`Second Reader: couldn't read ${dataPath}`, e);
+          console.error(`Scriptorium: couldn't read ${dataPath}`, e);
         }
       }
     }
@@ -1061,7 +1061,7 @@ export default class ZoteroConnector extends Plugin {
 
     if (importedFrom) {
       new Notice(
-        'Second Reader copied your import format and other Zotero settings from the Zotero Integration plugin.',
+        'Scriptorium copied your import format and other Zotero settings from the Zotero Integration plugin.',
         10000
       );
     }
@@ -1072,7 +1072,7 @@ export default class ZoteroConnector extends Plugin {
     if (!enabled) return;
     if (LEGACY_ZOTERO_PLUGIN_IDS.some((id) => enabled.has(id))) {
       new Notice(
-        'Second Reader now includes Zotero import. Please turn off the separate ' +
+        'Scriptorium now includes Zotero import. Please turn off the separate ' +
           '"Zotero Integration" plugin (Settings → Community plugins) so you ' +
           "don't get duplicate commands.",
         0
@@ -1121,7 +1121,7 @@ export default class ZoteroConnector extends Plugin {
     ) {
       const modal = new LoadingModal(
         getApp(),
-        'Updating Second Reader PDF utility...'
+        'Updating Scriptorium PDF utility...'
       );
       modal.open();
 

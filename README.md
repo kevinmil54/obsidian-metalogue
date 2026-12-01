@@ -1,7 +1,9 @@
-# Second Reader
+# Scriptorium
 
-An Obsidian plugin for the [Second Reader](https://github.com/kevinmil54/second-reader)
-literature-note workflow. One plugin covers the whole loop:
+An Obsidian plugin for the path from reading to writing: build your own
+database of readings, take literature notes, turn them into permanent and
+synthesis notes, and keep a log of your writing process. One plugin covers
+the whole loop:
 
 - **Import a paper from Zotero** into a structured literature note (title,
   authors, citekey, APA reference).
@@ -40,9 +42,9 @@ desktop app and runs a PDF helper, which Obsidian mobile can't do.
 
 1. In Obsidian, open Settings → Community plugins and turn off Restricted
    mode if it's on.
-2. Click Browse, search for "Second Reader", and click Install.
+2. Click Browse, search for "Scriptorium", and click Install.
 3. Click Enable.
-4. Open Settings → Second Reader and click the download button next to
+4. Open Settings → Scriptorium and click the download button next to
    "PDF Utility". Highlight sync and PDF import need it.
 
 Requires Zotero 7 with the Better BibTeX plugin, and Zotero's "Allow other
@@ -50,18 +52,18 @@ applications to communicate with Zotero" setting turned on.
 
 ### Installing through BRAT
 
-Until Second Reader appears in the community directory, install it with
+Until Scriptorium appears in the community directory, install it with
 BRAT instead of steps 1–3:
 
 1. Install the **BRAT** community plugin (Settings → Community plugins →
    Browse → search "BRAT").
 2. Command Palette → **"BRAT: Add a beta plugin for testing."**
 3. Paste this repo: `kevinmil54/second-reader-obsidian-promote`
-4. Enable **"Second Reader"** in Settings → Community plugins.
+4. Enable **"Scriptorium"** in Settings → Community plugins.
 
 If you installed it through BRAT and it's now in the directory, open BRAT's
 settings and remove `kevinmil54/second-reader-obsidian-promote` from its list
-of beta plugins, leaving Second Reader installed. Obsidian then updates it
+of beta plugins, leaving Scriptorium installed. Obsidian then updates it
 from the community directory. The plugin ID hasn't changed, so your settings
 carry over.
 
@@ -75,7 +77,7 @@ somewhere else, put it in the note's "Figures & images" section with
 
 ## Network use and access outside your vault
 
-Second Reader works with the Zotero desktop app and a small PDF utility, so it
+Scriptorium works with the Zotero desktop app and a small PDF utility, so it
 does a few things beyond reading and writing notes in your vault.
 
 ### Network use
@@ -86,13 +88,13 @@ does a few things beyond reading and writing notes in your vault.
   your highlights. The connection stays on your computer.
 - **Downloading the PDF utility from GitHub.** Highlight sync and PDF import use
   [pdfannots2json](https://github.com/mgmeyers/pdfannots2json), a program by
-  mgmeyers that reads annotations out of PDF files. Second Reader downloads the
+  mgmeyers that reads annotations out of PDF files. Scriptorium downloads the
   version for your operating system from that project's GitHub releases page.
   The first download happens when you click the download button next to
-  "PDF Utility" in the plugin's settings. After a Second Reader update that
+  "PDF Utility" in the plugin's settings. After a Scriptorium update that
   needs a newer version of the utility, the plugin downloads it again when
   Obsidian starts. To manage the utility yourself, enter the path to your own
-  copy under "PDF Utility Path Override" in the settings, and Second Reader
+  copy under "PDF Utility Path Override" in the settings, and Scriptorium
   will never download it. Before anything is installed, the download is checked
   against a SHA-256 checksum built into the plugin, and a file that does not
   match is discarded.
@@ -111,7 +113,7 @@ highlights or reading activity anywhere, and it collects no usage data.
 - **Showing a week's package.** Packaging a week's notes makes a zip file in the
   vault's `Uploads` folder and then opens Finder (or Explorer) to show it.
 
-No account or payment is needed. Second Reader is free and open source under
+No account or payment is needed. Scriptorium is free and open source under
 the GPL-3.0 license.
 
 ## Upgrading from 1.x (Promote Candidates + Zotero Integration)
@@ -121,7 +123,7 @@ installs in place and promote settings carry over. On first start, 2.x copies
 the import formats and other settings from the community **Zotero
 Integration** plugin (`obsidian-zotero-desktop-connector`), then shows a
 reminder until that plugin is turned off. Commands are renamed from
-"Zotero Integration: …" to "Second Reader: …".
+"Zotero Integration: …" to "Scriptorium: …".
 
 ## For instructors: preparing a class
 
@@ -147,7 +149,7 @@ uses the student's literature note instead (below).
 
 **2. Make the students' copy of the syllabus.** Keep one master syllabus in
 your own vault, with your own `zotero://open-pdf/...` links (they work only
-on your computer). Open it and run **"Second Reader: Make class copy of
+on your computer). Open it and run **"Scriptorium: Make class copy of
 syllabus."** It writes `<syllabus name> - student copy.md` next to it, with
 every Zotero link rewritten to
 `obsidian://second-reader?open-pdf=<literature note title>` — the literature
@@ -193,15 +195,15 @@ frontmatter and synced quotes don't count.
 
 ## Going to the next class session
 
-In a long syllabus, run **Second Reader: Go to the next class session in this syllabus** (assign a hotkey under Settings > Hotkeys) to scroll to the week the class meets next. It reads the `Week N (Month day)` headings and picks the earliest week whose date is today or later, so on a class day it goes to today's class and in between classes to the next one. Before the course starts it goes to the first week, after the last class to the last. It scrolls in editing or reading view and never changes the note.
+In a long syllabus, run **Scriptorium: Go to the next class session in this syllabus** (assign a hotkey under Settings > Hotkeys) to scroll to the week the class meets next. It reads the `Week N (Month day)` headings and picks the earliest week whose date is today or later, so on a class day it goes to today's class and in between classes to the next one. Before the course starts it goes to the first week, after the last class to the last. It scrolls in editing or reading view and never changes the note.
 
 ## Zotero links in handed-out notes
 
-Literature notes from early course packages have an empty `zotero:` property and no "Open PDF · Open in Zotero" line under the title. Second Reader fills these in when Obsidian starts, when the student clicks "open pdf" for that reading, and when they sync highlights into the note; **Second Reader: Fill in Zotero links in literature notes** does it for every note at once. Only those lines change (and a `pdf:` property is added if missing), so nothing a student has written is touched (`src/zoteroLinks.ts`).
+Literature notes from early course packages have an empty `zotero:` property and no "Open PDF · Open in Zotero" line under the title. Scriptorium fills these in when Obsidian starts, when the student clicks "open pdf" for that reading, and when they sync highlights into the note; **Scriptorium: Fill in Zotero links in literature notes** does it for every note at once. Only those lines change (and a `pdf:` property is added if missing), so nothing a student has written is touched (`src/zoteroLinks.ts`).
 
 ## Course updates
 
-To send students new or revised literature notes partway through a term, give them a folder that holds `Literature notes/` (and, if needed, `Attachments/` and `Templates/`). Students put the whole folder anywhere in their vault and run **Second Reader: Bring in course update (new literature notes)** from the command palette. For each note in the update:
+To send students new or revised literature notes partway through a term, give them a folder that holds `Literature notes/` (and, if needed, `Attachments/` and `Templates/`). Students put the whole folder anywhere in their vault and run **Scriptorium: Bring in course update (new literature notes)** from the command palette. For each note in the update:
 
 - if the student has no note with that name, it's added to `Literature notes/`;
 - if the student's note is still blank (only template text), it's replaced with the new version;
@@ -250,7 +252,7 @@ Images and other files are added only where nothing with that name exists, and t
   property, so it can change later without moving anything. A template that
   uses Templater is run through Templater, with the name, category and output
   type in `window.srNewProject` so it can skip its own prompts.
-- **The project letter** is a dated log written to your second reader. Its
+- **The project letter** is a dated log of your work on the project. Its
   **▶️ Start** link (`obsidian://second-reader?project-timer=start`) starts a
   session and adds a timed entry for today. **🛑 Stop**
   (`…?project-timer=stop`) ends it and shows the session's length and the
@@ -273,7 +275,7 @@ The logic is in `src/projectsCore.ts` (covered by `projects.test.ts`);
 ## Synthesis notes
 
 A synthesis note gathers what you think about one topic from the permanent
-notes that share it. Second Reader creates the note and keeps one list in it:
+notes that share it. Scriptorium creates the note and keeps one list in it:
 the permanent notes on the topic that the note does not link to yet. As you
 cite a permanent note in your own writing, it leaves the list. Everything
 else in the note is yours and is never changed or reordered.
@@ -328,13 +330,13 @@ The logic is in `src/synthesisCore.ts` (no Obsidian imports, covered by
 The literature-note template starts with a few settings, written as template comments so they never appear in notes:
 
 ```
-{#- Second Reader settings. These lines never appear in your notes. -#}
+{#- Scriptorium settings. These lines never appear in your notes. -#}
 {#- reference-style: apa -#}
 {#- author-info: photos -#}
 ```
 
 - **reference-style** is the Zotero style used for `{{bibliography}}`, the "Reference" line. Use the style's ID as Zotero knows it, for example `apa`, `chicago-author-date` or `modern-language-association`; the style must be installed in Zotero. It takes priority over the import format's Bibliography Style. If you change it, also change the "(APA)" in the template's **Reference (APA):** label.
-- **author-info** is read by the separate author-information program (`add_author_info.py`), not by Second Reader itself: `none` adds nothing, `basic` adds the lead author's name, affiliation and links, and `photos` also adds a photo, dates and a Wikipedia link from Wikidata.
+- **author-info** is read by the separate author-information program (`add_author_info.py`), not by Scriptorium itself: `none` adds nothing, `basic` adds the lead author's name, affiliation and links, and `photos` also adds a photo, dates and a Wikipedia link from Wikidata.
 
 Keep the dashes inside `{#-` and `-#}`; they stop the comments from leaving blank lines above the note's properties.
 
@@ -342,7 +344,7 @@ Keep the dashes inside `{#-` and `-#}`; they stop the comments from leaving blan
 
 The current literature-note template ships inside the plugin (esbuild text
 loader; `jest.text-transform.js` does the same for tests). If an import
-format points at a Second Reader literature-note template that predates
+format points at a Scriptorium literature-note template that predates
 highlight import (no `newAnnotations`) or the PDF link (no `pdfURI`), the
 plugin offers to upgrade it: at
 startup (until declined for that plugin version), before a sync (only if
@@ -351,7 +353,7 @@ declined), before an import (optional), and via
 **"Update literature-note template."** Only the `## Quotes worth keeping`
 section and the `pdf:` / Open PDF lines are patched, so other customizations
 survive; the old file is first
-saved as `… (before Second Reader update).md`. The upgrade also adds a
+saved as `… (before Scriptorium update).md`. The upgrade also adds a
 `topics: []` line after `tags:` when the template has none. Templates without that heading
 are never touched (`src/templateUpgrade.ts`).
 

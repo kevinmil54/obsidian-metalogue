@@ -99,7 +99,7 @@ export function makeClassCopy(
   );
 
   const banner =
-    `%% Student copy made by Second Reader from [[${masterLinktext}]] on ${generatedOn}. ` +
+    `%% Student copy made by Scriptorium from [[${masterLinktext}]] on ${generatedOn}. ` +
     `Edit the original and run "Make class copy of syllabus" again rather than editing this copy. %%`;
 
   // After the frontmatter, so the copy keeps working properties.

@@ -27,7 +27,7 @@ const BEFORE_NEW_SECTIONS =
     cwd: ROOT,
     encoding: 'utf8',
   });
-// The template students were given with Second Reader 1.x.
+// The template students were given with Scriptorium 1.x.
 const OLD_1X = execSync(
   'git show "1610bfd:Templates/Literature Note Template - Zotero Import.md"',
   { cwd: ROOT, encoding: 'utf8' }
@@ -112,13 +112,13 @@ describe('upgradeTemplateText', () => {
 
 test('backupPathFor never collides', () => {
   const taken = new Set([
-    'Templates/Lit (before Second Reader update).md',
-    'Templates/Lit (before Second Reader update, 2).md',
+    'Templates/Lit (before Scriptorium update).md',
+    'Templates/Lit (before Scriptorium update, 2).md',
   ]);
   expect(backupPathFor('Templates/Lit.md', (p) => taken.has(p))).toBe(
-    'Templates/Lit (before Second Reader update, 3).md'
+    'Templates/Lit (before Scriptorium update, 3).md'
   );
   expect(backupPathFor('Templates/Other.md', () => false)).toBe(
-    'Templates/Other (before Second Reader update).md'
+    'Templates/Other (before Scriptorium update).md'
   );
 });

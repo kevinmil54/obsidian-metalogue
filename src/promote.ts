@@ -1,6 +1,6 @@
 import { errorMessage } from './errors';
 /*
- * Second Reader: Promote Candidates
+ * Scriptorium: Promote Candidates
  *
  * Watches literature notes (frontmatter tag "literature-note") for checked
  * boxes under "## Permanent note candidates". Checking a box creates a new
@@ -263,7 +263,7 @@ export class Promoter {
     const run = (file: TAbstractFile | null) => {
       if (!file) return;
       this.handleModify(file).catch((e) =>
-        console.error('Second Reader promote:', e)
+        console.error('Scriptorium promote:', e)
       );
     };
     this.plugin.registerEvent(this.plugin.app.vault.on('modify', run));
@@ -326,7 +326,7 @@ export class Promoter {
             changed = true;
             new Notice(`Added to "${target.basename}".`);
           } catch (e) {
-            console.error('Second Reader promote failed:', e);
+            console.error('Scriptorium promote failed:', e);
           }
           continue;
         }
@@ -340,8 +340,8 @@ export class Promoter {
           lines[i] = `${m[1]}${promotedLink(newFile.basename, title)}`;
           promoted++;
         } catch (e) {
-          console.error('Second Reader promote failed:', e);
-          new Notice(`Second Reader: couldn't create note "${title}" — ${errorMessage(e)}`);
+          console.error('Scriptorium promote failed:', e);
+          new Notice(`Scriptorium: couldn't create note "${title}" — ${errorMessage(e)}`);
         }
         i = nextIdx - 1; // skip the detail lines we already consumed (kept as-is in this note)
       }
@@ -429,7 +429,7 @@ export class Promoter {
 
     if (templatePath) {
       console.warn(
-        `Second Reader promote: template not found at "${templatePath}", using built-in fallback.`
+        `Scriptorium promote: template not found at "${templatePath}", using built-in fallback.`
       );
     }
     return [

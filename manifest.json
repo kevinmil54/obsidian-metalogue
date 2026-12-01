@@ -1,9 +1,9 @@
 {
   "id": "second-reader-promote",
-  "name": "Second Reader",
+  "name": "Scriptorium",
   "version": "2.14.0",
   "minAppVersion": "1.13.0",
-  "description": "Import papers from Zotero into literature notes, sync your Zotero highlights into the note as quotes with page numbers while you type, and promote checked candidates into permanent notes.",
+  "description": "From reading to writing: import papers from Zotero into literature notes, sync your Zotero highlights in as quotes with page numbers, promote checked candidates into permanent notes, and keep a log of your writing process.",
   "author": "Kevin Miller",
   "isDesktopOnly": true
 }

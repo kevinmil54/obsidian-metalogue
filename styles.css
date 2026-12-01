@@ -239,7 +239,7 @@ body .zt-asset-success__icon.zt-asset-success__icon svg {
   }
 }
 
-/* Second Reader: links to literature notes, colored by the student's progress.
+/* Scriptorium: links to literature notes, colored by the student's progress.
    Notes not yet created keep Obsidian's own unresolved-link style.
    Override these variables in a CSS snippet to change the colors. */
 body {

@@ -1,5 +1,5 @@
 /*
- * Second Reader: synthesis notes (pure logic, no Obsidian imports).
+ * Scriptorium: synthesis notes (pure logic, no Obsidian imports).
  *
  * A synthesis note gathers what a student thinks about one topic. The plugin
  * creates the note when enough permanent notes share a topic, and keeps one

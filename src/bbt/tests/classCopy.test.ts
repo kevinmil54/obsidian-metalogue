@@ -58,7 +58,7 @@ describe('makeClassCopy', () => {
   });
 
   test('adds a do-not-edit banner after the frontmatter and leaves the rest alone', () => {
-    expect(text.startsWith('---\ntags: [teaching, ed359, syllabus]\n---\n\n%% Student copy made by Second Reader from [[Syllabus - ED 359]] on 2026-10-04.')).toBe(true);
+    expect(text.startsWith('---\ntags: [teaching, ed359, syllabus]\n---\n\n%% Student copy made by Scriptorium from [[Syllabus - ED 359]] on 2026-10-04.')).toBe(true);
     expect(text).toContain('# ED 359\n\n*Readings:*');
   });
 });

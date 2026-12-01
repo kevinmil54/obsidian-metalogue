@@ -11,6 +11,6 @@ export function setApp(app: App) {
 }
 
 export function getApp(): App {
-  if (!current) throw new Error('Second Reader has not finished loading yet.');
+  if (!current) throw new Error('Scriptorium has not finished loading yet.');
   return current;
 }

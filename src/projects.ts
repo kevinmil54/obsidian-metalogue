@@ -169,7 +169,7 @@ export class ProjectTools {
     try {
       const cats = this.categories();
       if (!cats.length) {
-        new Notice('Add project categories in Settings > Second Reader first.');
+        new Notice('Add project categories in Settings > Scriptorium first.');
         return;
       }
       const cat = await choose(
@@ -208,7 +208,7 @@ export class ProjectTools {
       await this.app.workspace.getLeaf(false).openFile(note);
       new Notice(`New project: ${folderPath}`);
     } catch (e) {
-      console.error('Second Reader: new project failed', e);
+      console.error('Scriptorium: new project failed', e);
       new Notice(`Couldn't make the project: ${e instanceof Error ? e.message : String(e)}`, 10000);
     }
   }
@@ -294,7 +294,7 @@ export class ProjectTools {
       if (action === 'start') await this.start(file, now);
       else await this.stop(file, now);
     } catch (e) {
-      console.error('Second Reader: project timer failed', e);
+      console.error('Scriptorium: project timer failed', e);
       new Notice(`Timer problem: ${e instanceof Error ? e.message : String(e)}`, 10000);
     }
   }

@@ -75,7 +75,7 @@ describe('timer links', () => {
   });
   test('adds the line after frontmatter', () => {
     const out = withTimerLinks('---\na: 1\n---\nbody\n');
-    expect(out.startsWith('---\na: 1\n---\n\n*Writing to')).toBe(true);
+    expect(out.startsWith('---\na: 1\n---\n\n*Writing log')).toBe(true);
     expect(out.endsWith('\nbody\n')).toBe(true);
   });
 });

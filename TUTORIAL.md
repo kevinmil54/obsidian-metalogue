@@ -1,10 +1,10 @@
-# Second Reader: a tutorial
+# Scriptorium: a tutorial
 
 This walks through what the plugin does, in the order you'd use it, and what is happening underneath each step. It's written for you as the author and instructor. For what students see, read `STUDENT-SETUP-GUIDE.md`.
 
 ## 1. The idea
 
-Second Reader supports a note-taking workflow with four kinds of notes:
+Scriptorium supports a note-taking workflow with four kinds of notes:
 
 ```
 Literature note → Permanent notes → Synthesis note
@@ -21,7 +21,7 @@ The plugin automates the mechanical steps between these. It does not do the thin
 ## 2. What it connects to
 
 - **Zotero 7** with the **Better BibTeX** plugin, and Zotero's "Allow other applications to communicate with Zotero" setting on. The plugin asks Better BibTeX for citations and items over `http://127.0.0.1:23119`. Nothing leaves your computer for this.
-- **pdfannots2json**, a small program that reads highlights out of a PDF. Second Reader downloads it once (Settings → Second Reader → PDF Utility), checks it against a built-in SHA-256 checksum, and stores it in the plugin's own folder. It's optional. Highlights made in Zotero's own reader don't need it; reading annotations out of PDF files does.
+- **pdfannots2json**, a small program that reads highlights out of a PDF. Scriptorium downloads it once (Settings → Scriptorium → PDF Utility), checks it against a built-in SHA-256 checksum, and stores it in the plugin's own folder. It's optional. Highlights made in Zotero's own reader don't need it; reading annotations out of PDF files does.
 - **Desktop only.** Mobile Obsidian can't talk to Zotero or run the helper.
 
 ## 3. Importing a paper
@@ -75,7 +75,7 @@ Project notes (`type: project`) work the same way with **Cite a permanent note h
 
 ## 6a. Projects
 
-**New project** asks for a category and a name and makes a folder with a project note and a project letter. The letter's **▶️ Start** and **🛑 Stop** links time each writing session; Stop shows the session and the project's total, and each session is saved as a row in `Projects/project-time-log.csv`. Categories, folders, templates and the log path are in Settings > Second Reader > Projects.
+**New project** asks for a category and a name and makes a folder with a project note and a project letter. The letter's **▶️ Start** and **🛑 Stop** links time each writing session; Stop shows the session and the project's total, and each session is saved as a row in `Projects/project-time-log.csv`. Categories, folders, templates and the log path are in Settings > Scriptorium > Projects.
 
 ## 7. For instructors: running a class
 

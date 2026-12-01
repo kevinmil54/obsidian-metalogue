@@ -1,7 +1,7 @@
 {
-  "name": "second-reader",
+  "name": "scriptorium",
   "version": "2.14.0",
-  "description": "Second Reader Obsidian plugin: Zotero import + highlight sync + promote candidates",
+  "description": "Scriptorium Obsidian plugin: from reading to writing — Zotero import + highlight sync + promote candidates + writing log",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
