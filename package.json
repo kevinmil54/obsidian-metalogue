@@ -1,6 +1,6 @@
 {
   "name": "writers-cabin",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Writer's Cabin Obsidian plugin: from reading to writing — Zotero import + highlight sync + promote candidates + writing log",
   "main": "main.js",
   "scripts": {
