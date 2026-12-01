@@ -60,7 +60,7 @@ function linePattern(line: string): string {
   for (const m of line.matchAll(INLINE_IF)) {
     out += plainPattern(line.slice(last, m.index));
     out += /\{%-?\s*else\b/.test(m[1]) ? '.*?' : `(?:${plainPattern(m[1])})?`;
-    last = (m.index as number) + m[0].length;
+    last = m.index + m[0].length;
   }
   return out + plainPattern(line.slice(last));
 }

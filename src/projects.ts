@@ -187,11 +187,15 @@ export class ProjectTools {
         return;
       }
       await this.ensureFolder(folderPath);
-      const folder = this.app.vault.getAbstractFileByPath(folderPath) as TFolder;
+      const folder = this.app.vault.getAbstractFileByPath(folderPath);
+      if (!(folder instanceof TFolder)) {
+        new Notice(`Couldn't create the folder ${folderPath}.`);
+        return;
+      }
       const today = day(new Date());
 
       const note = await this.createProjectNote(cat, name, folder, today);
-      await this.app.fileManager.processFrontMatter(note, (fm) => {
+      await this.app.fileManager.processFrontMatter(note, (fm: Record<string, unknown>) => {
         fm.category = [cat.name];
         if (fm.type === 'project') fm.project = name;
       });
@@ -264,8 +268,8 @@ export class ProjectTools {
     for (const f of file.parent?.children ?? []) {
       if (f === file || !(f instanceof TFile) || f.extension !== 'md') continue;
       const ff = this.app.metadataCache.getFileCache(f)?.frontmatter;
-      if (ff && PROJECT_NOTE_TYPES.includes(ff.type)) {
-        const c = ff.category;
+      if (ff && PROJECT_NOTE_TYPES.includes(String(ff.type))) {
+        const c: unknown = ff.category;
         category = Array.isArray(c) ? c.join('; ') : String(c ?? '');
         break;
       }

@@ -1,7 +1,7 @@
 {
   "id": "writers-cabin",
   "name": "Writers Cabin",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "minAppVersion": "1.13.0",
   "description": "From reading to writing: import papers from Zotero into literature notes, sync your Zotero highlights in as quotes with page numbers, promote checked candidates into permanent notes, and keep a log of your writing process.",
   "author": "Kevin Miller",
