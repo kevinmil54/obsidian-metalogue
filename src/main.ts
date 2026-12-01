@@ -6,6 +6,7 @@ import {
   Events,
   MarkdownView,
   Notice,
+  ObsidianProtocolData,
   Plugin,
   TFile,
   normalizePath,
@@ -26,6 +27,7 @@ import { getElectron, setPluginDir } from './helpers';
 import { getAttachmentsFromCiteKey, searchByTitle } from './bbt/jsonRPC';
 import { pickCitekey, replaceCitekey } from './citekeyRepair';
 import {
+  LEGACY_PROTOCOL_ACTION,
   OPEN_PDF_PARAM,
   PROTOCOL_ACTION,
   classCopyPathFor,
@@ -95,6 +97,10 @@ const LEGACY_ZOTERO_PLUGIN_IDS = [
   'obsidian-zotero-desktop-connector',
   'nota-bene-zotero',
 ];
+
+// The plugin id before the rename to Scriptorium (3.0.0). A fresh install
+// imports that plugin's settings, so the switch needs no re-setup.
+const OLD_PLUGIN_ID = 'second-reader-promote';
 
 const DEFAULT_SETTINGS: ZoteroConnectorSettings = {
   ...DEFAULT_PROMOTE_SETTINGS,
@@ -186,10 +192,12 @@ export default class ZoteroConnector extends Plugin {
       },
     });
 
-    // Syllabus "open pdf" links: obsidian://second-reader?open-pdf=<note>
-    // Syllabus "package" links: obsidian://second-reader?package-week=N&syllabus=<note>
-    // Project links: obsidian://second-reader?project-timer=start|stop and ?new-project=1
-    this.registerObsidianProtocolHandler(PROTOCOL_ACTION, (params) => {
+    // Syllabus "open pdf" links: obsidian://scriptorium?open-pdf=<note>
+    // Syllabus "package" links: obsidian://scriptorium?package-week=N&syllabus=<note>
+    // Project links: obsidian://scriptorium?project-timer=start|stop and ?new-project=1
+    // The obsidian://second-reader form, written by pre-3.0 versions into
+    // syllabi and project letters, is handled identically.
+    const handleProtocol = (params: ObsidianProtocolData) => {
       const timer = params[PROJECT_TIMER_PARAM];
       if (timer === 'start' || timer === 'stop') void projects.timer(timer);
       if (params[NEW_PROJECT_PARAM] !== undefined) void projects.newProject();
@@ -207,7 +215,9 @@ export default class ZoteroConnector extends Plugin {
           });
         }
       }
-    });
+    };
+    this.registerObsidianProtocolHandler(PROTOCOL_ACTION, handleProtocol);
+    this.registerObsidianProtocolHandler(LEGACY_PROTOCOL_ACTION, handleProtocol);
 
     this.addCommand({
       id: 'bring-in-course-update',
@@ -1070,6 +1080,14 @@ export default class ZoteroConnector extends Plugin {
   warnAboutLegacyPlugins() {
     const enabled = this.appInternals().plugins?.enabledPlugins;
     if (!enabled) return;
+    if (enabled.has(OLD_PLUGIN_ID)) {
+      new Notice(
+        'Scriptorium is the new name of the Second Reader plugin, which is ' +
+          'still turned on. Please turn off and uninstall Second Reader ' +
+          "(Settings → Community plugins) so the two don't double up.",
+        0
+      );
+    }
     if (LEGACY_ZOTERO_PLUGIN_IDS.some((id) => enabled.has(id))) {
       new Notice(
         'Scriptorium now includes Zotero import. Please turn off the separate ' +
@@ -1081,12 +1099,41 @@ export default class ZoteroConnector extends Plugin {
   }
 
   async loadSettings() {
-    const loadedSettings = (await this.loadData()) as Partial<ZoteroConnectorSettings> | null;
+    let loadedSettings = (await this.loadData()) as Partial<ZoteroConnectorSettings> | null;
+    if (!loadedSettings) loadedSettings = await this.importSecondReaderSettings();
 
     this.settings = {
       ...DEFAULT_SETTINGS,
       ...loadedSettings,
     };
+  }
+
+  // First run after installing under the new id: carry over everything from
+  // the Second Reader install, minus the PDF helper's version markers (the
+  // helper binary lives in the old plugin's folder, so it downloads fresh
+  // here).
+  async importSecondReaderSettings(): Promise<Partial<ZoteroConnectorSettings> | null> {
+    const dataPath = normalizePath(
+      `${this.app.vault.configDir}/plugins/${OLD_PLUGIN_ID}/data.json`
+    );
+    try {
+      if (!(await this.app.vault.adapter.exists(dataPath))) return null;
+      const old = JSON.parse(
+        await this.app.vault.adapter.read(dataPath)
+      ) as Partial<ZoteroConnectorSettings>;
+      delete old.exeVersion;
+      delete old._exeInternalVersion;
+      await this.saveData(old);
+      new Notice(
+        'Scriptorium imported your settings from Second Reader. You can now ' +
+          'turn off and uninstall the Second Reader plugin (Settings → Community plugins).',
+        0
+      );
+      return old;
+    } catch (e) {
+      console.error(`Scriptorium: couldn't import settings from ${dataPath}`, e);
+      return null;
+    }
   }
 
   async saveSettings() {

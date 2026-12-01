@@ -81,7 +81,7 @@ Project notes (`type: project`) work the same way with **Cite a permanent note h
 
 1. **Export readings from Zotero** as Zotero RDF, with files, without notes, without annotations. Students import it into their own Zotero.
 2. **Make the class copy of your syllabus:** run **Make class copy of syllabus** on your master. It writes `<name> - student copy.md` with your personal `zotero://` links rewritten to `obsidian://second-reader?open-pdf=<literature note title>`. On a student's machine that opens *their* copy of the PDF through *their* literature note. Re-run it after every syllabus edit.
-3. **Progress colors:** links to literature notes turn different colors as a student works. Untouched, highlights synced, worked. Override with `--sr-lit-highlights-color` and `--sr-lit-worked-color`.
+3. **Progress colors:** links to literature notes turn different colors as a student works. Untouched, highlights synced, worked. Override with `--scr-lit-highlights-color` and `--scr-lit-worked-color`.
 4. **Weekly upload:** a link under each `Week N` heading zips that week's literature notes, with the student's name in the file name. It saves to `Uploads/` and shows it in Finder or Explorer, ready for Canvas.
 5. **Mid-term fixes:** give students a folder of new or revised notes. **Bring in course update** adds new notes, replaces blank ones, and leaves anything a student has written in.
 6. **Housekeeping commands:** **Fill in Zotero links in literature notes**, **Name literature notes by title**, and **Update literature-note template** (which backs up the old file first).

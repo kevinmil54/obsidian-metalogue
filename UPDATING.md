@@ -1,3 +1,20 @@
+# Updating to Scriptorium 3 (the new name of Second Reader)
+
+Scriptorium is the new name of the **Second Reader** plugin. Version 3 is a
+fresh install under the new name; your settings carry over automatically.
+
+1. Command Palette → **BRAT: Add a beta plugin for testing**, paste
+   `kevinmil54/second-reader-obsidian-promote`, and choose version **3.0.0**
+   or higher.
+2. Enable **Scriptorium** in Settings → Community plugins. It imports your
+   Second Reader settings on first start.
+3. Turn off and uninstall **Second Reader** in Settings → Community plugins.
+
+Your notes, templates, syllabus links and project letters all keep working
+unchanged.
+
+---
+
 # Updating to Scriptorium 2
 
 **Who this is for:** you already set up Scriptorium earlier this term —

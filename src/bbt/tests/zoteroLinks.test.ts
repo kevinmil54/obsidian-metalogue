@@ -33,7 +33,7 @@ describe('zoteroLinkEdits', () => {
     expect(out).toContain('zotero: zotero://select/items/@narayanana\npdf: \nsource-md:');
     expect(out).toContain(noteHeader('narayanana', 'AI as normal technology'));
     expect(out).toContain(
-      '[Open PDF](obsidian://second-reader?open-pdf=AI%20as%20normal%20technology)'
+      '[Open PDF](obsidian://scriptorium?open-pdf=AI%20as%20normal%20technology)'
     );
     expect(out).not.toContain('> **Cite:** [@narayanana] · **Full text');
   });

@@ -1,6 +1,6 @@
 // Projects: a "New project" command (category, then name) and a timer for
 // project letters. Start and Stop are links in the letter
-// (obsidian://second-reader?project-timer=start|stop) and commands. Each
+// (obsidian://scriptorium?project-timer=start|stop) and commands. Each
 // session is one row in a CSV log in the vault, for later analysis.
 
 import { App, Modal, Notice, Plugin, Setting, SuggestModal, TFile, TFolder, normalizePath } from 'obsidian';
@@ -214,7 +214,8 @@ export class ProjectTools {
   }
 
   // Templater templates go through Templater, with the name, category and
-  // output type in window.srNewProject so the template can skip its prompts.
+  // output type in window.scrNewProject so the template can skip its prompts
+  // (window.srNewProject stays as an alias for templates written pre-3.0).
   // Plain templates get {{title}}, {{date}}, {{project}} and {{category}}.
   private async createProjectNote(cat: Category, name: string, folder: TFolder, today: string) {
     const template = this.fileAt(cat.template);
@@ -227,12 +228,14 @@ export class ProjectTools {
       const templater = tp?.templater;
       const create = templater?.create_new_note_from_template;
       if (templater && create) {
-        const w = window as unknown as { srNewProject?: unknown };
-        w.srNewProject = { name, category: cat.name, outputType: outputTypeFor(cat.name) };
+        const w = window as unknown as { scrNewProject?: unknown; srNewProject?: unknown };
+        w.scrNewProject = { name, category: cat.name, outputType: outputTypeFor(cat.name) };
+        w.srNewProject = w.scrNewProject;
         try {
           const f = await create.call(templater, template, folder, name, false);
           if (f) return f;
         } finally {
+          delete w.scrNewProject;
           delete w.srNewProject;
         }
       }

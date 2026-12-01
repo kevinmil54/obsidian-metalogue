@@ -21,6 +21,8 @@ const LIT_NOTE_TAG = 'literature-note';
 const PERMANENT_NOTE_TAG = 'permanent-note';
 // Status/provenance markers that describe the note's role in the workflow,
 // not its topic — these never carry over to a promoted note.
+// 'sr-candidate' is the pre-3.0 candidate tag, still present in notes and
+// templates made while the plugin was named Second Reader.
 const NON_CARRYING_TAGS = new Set([LIT_NOTE_TAG, PERMANENT_NOTE_TAG, 'sr-candidate']);
 const CHECKED_ITEM_RE = /^(\s*-\s*\[[xX]\]\s*)(.*)$/;
 const SR_TAG_RE = /#sr-candidate\b/gi;

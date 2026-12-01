@@ -1,4 +1,4 @@
-{#- Second Reader settings. These lines never appear in your notes. -#}
+{#- Scriptorium settings. These lines never appear in your notes. -#}
 {#- reference-style: apa -#}
 {#- author-info: photos -#}
 ---

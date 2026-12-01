@@ -2,11 +2,14 @@
 //
 // The instructor's `zotero://` links point at items in the instructor's own
 // Zotero library, so they open nothing for students. Each is rewritten to an
-// `obsidian://second-reader?open-pdf=<note>` link naming the literature note
+// `obsidian://scriptorium?open-pdf=<note>` link naming the literature note
 // on the same line; the plugin resolves that, on the student's machine, to
 // the student's own copy of the paper.
 
-export const PROTOCOL_ACTION = 'second-reader';
+export const PROTOCOL_ACTION = 'scriptorium';
+// Links written while the plugin was named Second Reader are still sitting in
+// syllabi, student copies and project letters, so the old action keeps working.
+export const LEGACY_PROTOCOL_ACTION = 'second-reader';
 export const OPEN_PDF_PARAM = 'open-pdf';
 
 const ZOTERO_LINK = /\]\((zotero:\/\/[^)\s]+)\)/g;

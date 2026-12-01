@@ -243,30 +243,30 @@ body .zt-asset-success__icon.zt-asset-success__icon svg {
    Notes not yet created keep Obsidian's own unresolved-link style.
    Override these variables in a CSS snippet to change the colors. */
 body {
-  --sr-lit-highlights-color: var(--color-yellow);
-  --sr-lit-worked-color: var(--color-green);
+  --scr-lit-highlights-color: var(--color-yellow);
+  --scr-lit-worked-color: var(--color-green);
 }
 
-.sr-lit-highlights {
-  --link-color: var(--sr-lit-highlights-color);
-  --link-color-hover: var(--sr-lit-highlights-color);
+.scr-lit-highlights {
+  --link-color: var(--scr-lit-highlights-color);
+  --link-color-hover: var(--scr-lit-highlights-color);
 }
 
-body a.internal-link.sr-lit-highlights.sr-lit-highlights,
-body .sr-lit-highlights.sr-lit-highlights,
-body .sr-lit-highlights.sr-lit-highlights .cm-underline,
-body .markdown-source-view .sr-lit-highlights.sr-lit-highlights .cm-hmd-internal-link {
-  color: var(--sr-lit-highlights-color);
+body a.internal-link.scr-lit-highlights.scr-lit-highlights,
+body .scr-lit-highlights.scr-lit-highlights,
+body .scr-lit-highlights.scr-lit-highlights .cm-underline,
+body .markdown-source-view .scr-lit-highlights.scr-lit-highlights .cm-hmd-internal-link {
+  color: var(--scr-lit-highlights-color);
 }
 
-.sr-lit-worked {
-  --link-color: var(--sr-lit-worked-color);
-  --link-color-hover: var(--sr-lit-worked-color);
+.scr-lit-worked {
+  --link-color: var(--scr-lit-worked-color);
+  --link-color-hover: var(--scr-lit-worked-color);
 }
 
-body a.internal-link.sr-lit-worked.sr-lit-worked,
-body .sr-lit-worked.sr-lit-worked,
-body .sr-lit-worked.sr-lit-worked .cm-underline,
-body .markdown-source-view .sr-lit-worked.sr-lit-worked .cm-hmd-internal-link {
-  color: var(--sr-lit-worked-color);
+body a.internal-link.scr-lit-worked.scr-lit-worked,
+body .scr-lit-worked.scr-lit-worked,
+body .scr-lit-worked.scr-lit-worked .cm-underline,
+body .markdown-source-view .scr-lit-worked.scr-lit-worked .cm-hmd-internal-link {
+  color: var(--scr-lit-worked-color);
 }

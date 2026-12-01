@@ -33,9 +33,9 @@ import pastTemplates from './pastLiteratureTemplates.md';
 const BUNDLED_TEMPLATES = [currentTemplate, ...splitTemplateVersions(pastTemplates)];
 
 export const STATE_CLASSES: Record<LitNoteState, string> = {
-  untouched: 'sr-lit-untouched',
-  highlights: 'sr-lit-highlights',
-  worked: 'sr-lit-worked',
+  untouched: 'scr-lit-untouched',
+  highlights: 'scr-lit-highlights',
+  worked: 'scr-lit-worked',
 };
 const ALL_CLASSES = Object.values(STATE_CLASSES);
 const WIKILINK = /\[\[([^\]\n]+)\]\]/g;

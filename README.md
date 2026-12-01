@@ -116,14 +116,25 @@ highlights or reading activity anywhere, and it collects no usage data.
 No account or payment is needed. Scriptorium is free and open source under
 the GPL-3.0 license.
 
+## Upgrading from Second Reader (2.x)
+
+Scriptorium is the new name of the **Second Reader** plugin, published under
+a new plugin id (`scriptorium`). Install Scriptorium (steps above); on first
+start it imports all of your settings from the Second Reader install and
+shows a reminder until Second Reader is turned off and uninstalled. Nothing
+in your notes needs to change: old `obsidian://second-reader` links, the
+`#sr-candidate` tag, and project letters written by Second Reader all keep
+working. If you override the progress colors in a CSS snippet, rename
+`--sr-lit-highlights-color` / `--sr-lit-worked-color` to the `--scr-lit-…`
+names.
+
 ## Upgrading from 1.x (Promote Candidates + Zotero Integration)
 
-The plugin id is unchanged (`second-reader-promote`), so BRAT updates 1.x
-installs in place and promote settings carry over. On first start, 2.x copies
-the import formats and other settings from the community **Zotero
-Integration** plugin (`obsidian-zotero-desktop-connector`), then shows a
-reminder until that plugin is turned off. Commands are renamed from
-"Zotero Integration: …" to "Scriptorium: …".
+On first start with no settings of its own, the plugin copies the import
+formats and other settings from the community **Zotero Integration** plugin
+(`obsidian-zotero-desktop-connector`), then shows a reminder until that
+plugin is turned off. Commands are renamed from "Zotero Integration: …" to
+"Scriptorium: …".
 
 ## For instructors: preparing a class
 
@@ -186,8 +197,8 @@ settings.
 **3. Link colors.** Any link to a literature note (frontmatter `citekey` or
 tag `literature-note`) is colored by the student's progress, in reading view
 and the editor: no class while the note doesn't exist (Obsidian's unresolved
-style), `sr-lit-untouched`, `sr-lit-highlights`, `sr-lit-worked`. Colors are
-the CSS variables `--sr-lit-highlights-color` and `--sr-lit-worked-color`
+style), `scr-lit-untouched`, `scr-lit-highlights`, `scr-lit-worked`. Colors are
+the CSS variables `--scr-lit-highlights-color` and `--scr-lit-worked-color`
 (yellow and green by default) — override them in a CSS snippet. "Worked"
 means any body line that isn't template text (`src/litNoteState.ts`; the
 import formats' own template files count as template text too);
@@ -251,7 +262,7 @@ Images and other files are added only where nothing with that name exists, and t
   project note. The category is saved in the project note's `category:`
   property, so it can change later without moving anything. A template that
   uses Templater is run through Templater, with the name, category and output
-  type in `window.srNewProject` so it can skip its own prompts.
+  type in `window.scrNewProject` so it can skip its own prompts.
 - **The project letter** is a dated log of your work on the project. Its
   **▶️ Start** link (`obsidian://second-reader?project-timer=start`) starts a
   session and adds a timed entry for today. **🛑 Stop**
