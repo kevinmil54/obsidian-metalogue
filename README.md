@@ -58,11 +58,11 @@ BRAT instead of steps 1–3:
 1. Install the **BRAT** community plugin (Settings → Community plugins →
    Browse → search "BRAT").
 2. Command Palette → **"BRAT: Add a beta plugin for testing."**
-3. Paste this repo: `kevinmil54/second-reader-obsidian-promote`
+3. Paste this repo: `kevinmil54/obsidian-scriptorium`
 4. Enable **"Scriptorium"** in Settings → Community plugins.
 
 If you installed it through BRAT and it's now in the directory, open BRAT's
-settings and remove `kevinmil54/second-reader-obsidian-promote` from its list
+settings and remove `kevinmil54/obsidian-scriptorium` from its list
 of beta plugins, leaving Scriptorium installed. Obsidian then updates it
 from the community directory. The plugin ID hasn't changed, so your settings
 carry over.

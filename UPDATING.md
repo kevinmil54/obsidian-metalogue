@@ -4,7 +4,7 @@ Scriptorium is the new name of the **Second Reader** plugin. Version 3 is a
 fresh install under the new name; your settings carry over automatically.
 
 1. Command Palette → **BRAT: Add a beta plugin for testing**, paste
-   `kevinmil54/second-reader-obsidian-promote`, and choose version **3.0.0**
+   `kevinmil54/obsidian-scriptorium`, and choose version **3.0.0**
    or higher.
 2. Enable **Scriptorium** in Settings → Community plugins. It imports your
    Second Reader settings on first start.
@@ -65,7 +65,7 @@ where noted.
 3. Paste this and press Enter (or click "Add plugin"):
 
    ```
-   kevinmil54/second-reader-obsidian-promote
+   kevinmil54/obsidian-scriptorium
    ```
 
 4. When it asks for a version, choose the **highest number in the list**
@@ -192,7 +192,7 @@ reading routine.
 | Every Zotero command appears twice | Zotero Integration is still on — Step 3. |
 | No highlighter icon at the top-right of the note | That icon only appears in literature notes made by the import command (they have a `citekey:` line at the top). Also check Scriptorium is version 2.3.0 or higher. |
 | Clicking sync brings in no quotes | Check that Zotero is open, that you highlighted in **Zotero's** reader (not Preview or Adobe), and that your template is updated: run **Scriptorium: Update literature-note template** from the Command Palette (it tells you if it's already up to date). |
-| Still no quotes, and "Update literature-note template" says it's up to date | Your import format may point at a different template file. Download the current template yourself: open [this page](https://github.com/kevinmil54/second-reader-obsidian-promote/blob/main/Templates/Literature%20Note%20Template%20-%20Zotero%20Import.md), click **Download raw file**, and put it in your vault's Templates folder in place of the old one (right-click the Templates folder in Obsidian → **Reveal in Finder** / **Show in system explorer** to find it). Then check Settings → Scriptorium → Import Formats points at that file. |
+| Still no quotes, and "Update literature-note template" says it's up to date | Your import format may point at a different template file. Download the current template yourself: open [this page](https://github.com/kevinmil54/obsidian-scriptorium/blob/main/Templates/Literature%20Note%20Template%20-%20Zotero%20Import.md), click **Download raw file**, and put it in your vault's Templates folder in place of the old one (right-click the Templates folder in Obsidian → **Reveal in Finder** / **Show in system explorer** to find it). Then check Settings → Scriptorium → Import Formats points at that file. |
 | A message says the note "has no citekey in its frontmatter" | The note wasn't created by the import command. Sync only works in notes that have a `citekey:` line at the top. |
 | Page numbers look wrong | In Zotero's reader, right-click a page in the thumbnails sidebar → **Rename Page…** to fix the numbering, then sync again for new highlights. |
 

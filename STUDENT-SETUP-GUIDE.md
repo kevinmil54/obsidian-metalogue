@@ -185,9 +185,9 @@ separate "Zotero Integration" community plugin — Scriptorium includes it.
 
 1. Command Palette (`Cmd/Ctrl+P`) → **"BRAT: Add a beta plugin for
    testing."**
-2. Paste: `kevinmil54/second-reader-obsidian-promote`
+2. Paste: `kevinmil54/obsidian-scriptorium`
 3. When asked for a version, **pick the specific version number (e.g.
-   `2.0.0` — check the [releases page](https://github.com/kevinmil54/second-reader-obsidian-promote/releases)
+   `2.0.0` — check the [releases page](https://github.com/kevinmil54/obsidian-scriptorium/releases)
    for the latest) rather than "Latest version"** — "Latest version" has
    failed to install for some people even though a specific number works
    fine.
@@ -204,7 +204,7 @@ separate "Zotero Integration" community plugin — Scriptorium includes it.
 Your instructor will give you two files — **`Literature Note Template -
 Zotero Import.md`** and **`Permanent Note Template.md`** — or you can get
 them from
-**[the class repo's Templates folder](https://github.com/kevinmil54/second-reader-obsidian-promote/tree/main/Templates)**
+**[the class repo's Templates folder](https://github.com/kevinmil54/obsidian-scriptorium/tree/main/Templates)**
 (open each file there and use the download button). Put both into the
 `Templates` folder you created above.
 
@@ -418,7 +418,7 @@ if you try to sync). You can also run **"Scriptorium: Update
 literature-note template"** from the Command Palette at any time. It only
 changes the "Quotes worth keeping" section and saves a backup of your old
 template first. For any other template change, re-download it from
-**[the class repo](https://github.com/kevinmil54/second-reader-obsidian-promote/tree/main/Templates)**
+**[the class repo](https://github.com/kevinmil54/obsidian-scriptorium/tree/main/Templates)**
 and replace your copy.
 
 ### Upgrading to Scriptorium 2
@@ -448,7 +448,7 @@ step-by-step instructions in **[UPDATING.md](UPDATING.md)**.
 | A quote I deleted from the note came back after syncing | Syncing adds any highlight that isn't in the note yet. To remove a quote for good, delete the highlight in Zotero too. |
 | A highlight you deleted in Zotero is still in the note | Syncing only *adds* quotes; it never removes them. Delete the quote in Obsidian by hand. |
 | Citation key or reference comes out blank, or shows `{{citekey}}` literally | Better BibTeX isn't installed, or Zotero wasn't restarted after installing it. |
-| Import errors on a paper with no publication year | Fixed as of the current template — if you're on an older copy, update to the latest from [the class repo](https://github.com/kevinmil54/second-reader-obsidian-promote/tree/main/Templates). |
+| Import errors on a paper with no publication year | Fixed as of the current template — if you're on an older copy, update to the latest from [the class repo](https://github.com/kevinmil54/obsidian-scriptorium/tree/main/Templates). |
 | Checking a candidate box just crosses out the text — no new note appears | The "Scriptorium" plugin isn't enabled, the note's frontmatter is missing `tags: [literature-note]`, or the heading isn't exactly `## Permanent note candidates`. |
-| BRAT can't find the plugin, or "Latest version" won't install | Double-check the repo name is exactly `kevinmil54/second-reader-obsidian-promote`. If "Latest version" fails, pick the specific version number from the dropdown instead. |
+| BRAT can't find the plugin, or "Latest version" won't install | Double-check the repo name is exactly `kevinmil54/obsidian-scriptorium`. If "Latest version" fails, pick the specific version number from the dropdown instead. |
 | Reference style isn't APA | You likely set the "Citation Style" (used for inline citations) instead of the **Import Format's own "Bibliography Style"** field — these are two separate settings in the plugin. |
