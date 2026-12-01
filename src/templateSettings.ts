@@ -5,7 +5,7 @@
 //
 // The template engine drops comments, so these never appear in notes. The
 // dashes trim the line break after each one, so the note's properties still
-// start on its first line. Scriptorium reads reference-style when it
+// start on its first line. Writer’s Cabin reads reference-style when it
 // imports a paper; author-info is read by the separate author-information
 // program (add_author_info.py).
 

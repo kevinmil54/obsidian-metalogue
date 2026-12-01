@@ -49,7 +49,7 @@ class StudentNameModal extends Modal {
   onOpen() {
     this.titleEl.setText('Your name for uploads');
     this.contentEl.createEl('p', {
-      text: 'Scriptorium puts your name in the zip file so your instructor can tell whose notes are whose. You only need to enter it once; you can change it later in Settings > Scriptorium.',
+      text: 'Writer’s Cabin puts your name in the zip file so your instructor can tell whose notes are whose. You only need to enter it once; you can change it later in Settings > Writer’s Cabin.',
     });
     const submit = () => {
       const name = this.value.trim();
@@ -122,7 +122,7 @@ function reveal(app: App, vaultPath: string) {
   try {
     getElectron().shell.showItemInFolder(adapter.getFullPath(vaultPath));
   } catch (e) {
-    console.error('Scriptorium: could not show the zip', e);
+    console.error('Writer’s Cabin: could not show the zip', e);
   }
 }
 

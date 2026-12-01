@@ -1,6 +1,6 @@
 // Projects: a "New project" command (category, then name) and a timer for
 // metalogs (each project's dated work log). Start and Stop are links in the metalog
-// (obsidian://scriptorium?project-timer=start|stop) and commands. Each
+// (obsidian://writers-cabin?project-timer=start|stop) and commands. Each
 // session is one row in a CSV log in the vault, for later analysis.
 
 import { App, Modal, Notice, Plugin, Setting, SuggestModal, TFile, TFolder, normalizePath } from 'obsidian';
@@ -169,7 +169,7 @@ export class ProjectTools {
     try {
       const cats = this.categories();
       if (!cats.length) {
-        new Notice('Add project categories in Settings > Scriptorium first.');
+        new Notice('Add project categories in Settings > Writer’s Cabin first.');
         return;
       }
       const cat = await choose(
@@ -208,13 +208,13 @@ export class ProjectTools {
       await this.app.workspace.getLeaf(false).openFile(note);
       new Notice(`New project: ${folderPath}`);
     } catch (e) {
-      console.error('Scriptorium: new project failed', e);
+      console.error('Writer’s Cabin: new project failed', e);
       new Notice(`Couldn't make the project: ${e instanceof Error ? e.message : String(e)}`, 10000);
     }
   }
 
   // Templater templates go through Templater, with the name, category and
-  // output type in window.scrNewProject so the template can skip its prompts
+  // output type in window.cabinNewProject so the template can skip its prompts
   // (window.srNewProject stays as an alias for templates written pre-3.0).
   // Plain templates get {{title}}, {{date}}, {{project}} and {{category}}.
   private async createProjectNote(cat: Category, name: string, folder: TFolder, today: string) {
@@ -228,14 +228,14 @@ export class ProjectTools {
       const templater = tp?.templater;
       const create = templater?.create_new_note_from_template;
       if (templater && create) {
-        const w = window as unknown as { scrNewProject?: unknown; srNewProject?: unknown };
-        w.scrNewProject = { name, category: cat.name, outputType: outputTypeFor(cat.name) };
-        w.srNewProject = w.scrNewProject;
+        const w = window as unknown as { cabinNewProject?: unknown; srNewProject?: unknown };
+        w.cabinNewProject = { name, category: cat.name, outputType: outputTypeFor(cat.name) };
+        w.srNewProject = w.cabinNewProject;
         try {
           const f = await create.call(templater, template, folder, name, false);
           if (f) return f;
         } finally {
-          delete w.scrNewProject;
+          delete w.cabinNewProject;
           delete w.srNewProject;
         }
       }
@@ -297,7 +297,7 @@ export class ProjectTools {
       if (action === 'start') await this.start(file, now);
       else await this.stop(file, now);
     } catch (e) {
-      console.error('Scriptorium: project timer failed', e);
+      console.error('Writer’s Cabin: project timer failed', e);
       new Notice(`Timer problem: ${e instanceof Error ? e.message : String(e)}`, 10000);
     }
   }

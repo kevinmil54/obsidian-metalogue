@@ -1,6 +1,6 @@
-# Setting Up Your Scriptorium Note System
+# Setting Up Your Writer's Cabin Note System
 
-This gets your computer ready to take literature notes the Scriptorium way:
+This gets your computer ready to take literature notes the Writer's Cabin way:
 import a paper from Zotero into a structured note, then read it in Zotero
 with your note open right beside it — typing your own notes and highlighting
 as you go. One click syncs your highlights into the note as quotes with page
@@ -19,7 +19,7 @@ Works on **Mac or Windows**. Steps are marked where they differ.
 ## How the pieces fit together
 
 Every paper you read becomes a **Literature note** — your own notes on that
-source, plus whatever Scriptorium adds. From there, ideas worth keeping on
+source, plus whatever Writer's Cabin adds. From there, ideas worth keeping on
 their own move through three more note types, each with its own top-level
 folder in your vault:
 
@@ -151,7 +151,7 @@ import it the same way.
 
 ---
 
-## 4. Set up Obsidian for the Scriptorium note system
+## 4. Set up Obsidian for the Writer's Cabin note system
 
 ### Vault folders
 Create five folders at the top level of your vault (in Obsidian's file
@@ -175,36 +175,36 @@ expected).
 ### b. Install "BRAT"
 Settings → Community plugins → **Browse** → search **"BRAT"** (Beta
 Reviewers Auto-update Tool) → **Install** → **Enable**. BRAT is what lets
-you install the Scriptorium plugin below, which isn't in Obsidian's
+you install the Writer's Cabin plugin below, which isn't in Obsidian's
 official plugin list.
 
-### c. Install "Scriptorium"
+### c. Install "Writer's Cabin"
 One plugin does everything: imports papers from Zotero, syncs your
 highlights, and promotes permanent-note candidates. You **don't** need the
-separate "Zotero Integration" community plugin — Scriptorium includes it.
+separate "Zotero Integration" community plugin — Writer's Cabin includes it.
 
 1. Command Palette (`Cmd/Ctrl+P`) → **"BRAT: Add a beta plugin for
    testing."**
-2. Paste: `kevinmil54/obsidian-scriptorium`
+2. Paste: `kevinmil54/obsidian-writers-cabin`
 3. When asked for a version, **pick the specific version number (e.g.
-   `2.0.0` — check the [releases page](https://github.com/kevinmil54/obsidian-scriptorium/releases)
+   `2.0.0` — check the [releases page](https://github.com/kevinmil54/obsidian-writers-cabin/releases)
    for the latest) rather than "Latest version"** — "Latest version" has
    failed to install for some people even though a specific number works
    fine.
-4. Settings → Community plugins → enable **"Scriptorium."** If it doesn't
+4. Settings → Community plugins → enable **"Writer's Cabin."** If it doesn't
    take effect right away, reload Obsidian (Command Palette → "Reload app
    without saving") and try again — this has occasionally needed a couple
    of tries.
 5. **If you have the "Zotero Integration" plugin from another class, turn
    it off** (Settings → Community plugins) — otherwise you'll see two sets
-   of look-alike commands. Scriptorium reminds you with a message until
+   of look-alike commands. Writer's Cabin reminds you with a message until
    you do.
 
 ### d. Get the two templates into your vault
 Your instructor will give you two files — **`Literature Note Template -
 Zotero Import.md`** and **`Permanent Note Template.md`** — or you can get
 them from
-**[the class repo's Templates folder](https://github.com/kevinmil54/obsidian-scriptorium/tree/main/Templates)**
+**[the class repo's Templates folder](https://github.com/kevinmil54/obsidian-writers-cabin/tree/main/Templates)**
 (open each file there and use the download button). Put both into the
 `Templates` folder you created above.
 
@@ -215,13 +215,13 @@ Your instructor may also give you a **Synthesis Note Template** and a
 "Dataview" → Install → Enable); without it, those lists show as code.
 
 ### e. Check the promote settings
-Settings → **Scriptorium** → **Promote candidates** (at the top). It
+Settings → **Writer's Cabin** → **Promote candidates** (at the top). It
 already defaults to `Templates/Permanent Note Template.md` for **Template
 path** and `Permanent notes` for **New note folder** — check both match
 where you put things, and adjust if you used different folder names.
 
 ### f. Check the import format
-Scriptorium comes with this import format already set up, with the
+Writer's Cabin comes with this import format already set up, with the
 reference in APA 7th edition. Look under **Zotero import & highlight sync**
 → **Import Formats** on the same Settings page and check it matches the
 list below. If you have no import format (for example after deleting it),
@@ -231,16 +231,16 @@ add one with these settings:
   Import.md`
 - **Output path template:** `Literature notes/{{title}}.md` — this names
   each note after the reading's title, which is how the class syllabus finds
-  your notes. (If you set this up earlier with `{{citekey}}`, Scriptorium
+  your notes. (If you set this up earlier with `{{citekey}}`, Writer's Cabin
   offers to fix it for you — see [UPDATING.md](UPDATING.md).)
 - **Bibliography Style:** search **"APA"** → choose **American Psychological
   Association 7th edition**
 
 **Important:** once you save this, Obsidian gets a *new* command named after
-it — **"Scriptorium: Literature Note."** That's the command you'll use to
+it — **"Writer's Cabin: Literature Note."** That's the command you'll use to
 create every literature note. (The command always takes the format's name,
 so if you named your format something else — or upgraded from an earlier
-version with a differently named format — look for "Scriptorium:" followed
+version with a differently named format — look for "Writer's Cabin:" followed
 by that name.)
 
 ### g. (Optional, recommended) Auto-open imported notes
@@ -270,7 +270,7 @@ like:
 3. **A keyboard shortcut (optional).** Settings → **Hotkeys** → search
    **"Sync highlights"** → click `+` → press a shortcut you'll remember
    (e.g. `Cmd/Ctrl + Shift + S`). The command is also in the Command
-   Palette as **"Scriptorium: Sync highlights into current note."**
+   Palette as **"Writer's Cabin: Sync highlights into current note."**
 
 ---
 
@@ -287,7 +287,7 @@ Once setup is done, this is the whole routine per paper.
    the title or authors are blank, right-click the item → **"Retrieve
    Metadata for PDF."**
 2. **Create the literature note.** In Obsidian: Command Palette →
-   **"Scriptorium: Literature Note"** (the command named after your import
+   **"Writer's Cabin: Literature Note"** (the command named after your import
    format from step 4f). Search for the article by title or author and
    select it. Obsidian creates the note, pre-filled with title, authors,
    year, an **Open PDF** link, the Zotero link, and the full APA reference.
@@ -379,7 +379,7 @@ message tells you which command to run. (Zotero needs to be open.)
 ### Handing in a week's literature notes
 
 Under each week's heading in the syllabus there is a link, **Package my
-Week N literature notes for upload**. Click it and Scriptorium:
+Week N literature notes for upload**. Click it and Writer's Cabin:
 
 1. finds the literature notes you have worked on for that week's readings
    (one file per reading). Notes that are still blank, and readings you
@@ -389,8 +389,8 @@ Week N literature notes for upload**. Click it and Scriptorium:
 3. shows the zip in Finder (Explorer on Windows), ready to upload to Canvas.
 
 The first time, it asks for your name; you can change it later under
-Settings → Scriptorium → "Your name". Clicking the link again replaces
-that week's zip with a fresh one. You can also run **"Scriptorium: Package
+Settings → Writer's Cabin → "Your name". Clicking the link again replaces
+that week's zip with a fresh one. You can also run **"Writer's Cabin: Package
 a week's literature notes for upload"** with the syllabus open and pick the
 week.
 
@@ -414,16 +414,16 @@ plugin"**) and re-add it — that always works.
 
 If your literature-note template is too old to bring in highlights, Second
 Reader offers to update it for you (it asks when Obsidian starts, and again
-if you try to sync). You can also run **"Scriptorium: Update
+if you try to sync). You can also run **"Writer's Cabin: Update
 literature-note template"** from the Command Palette at any time. It only
 changes the "Quotes worth keeping" section and saves a backup of your old
 template first. For any other template change, re-download it from
-**[the class repo](https://github.com/kevinmil54/obsidian-scriptorium/tree/main/Templates)**
+**[the class repo](https://github.com/kevinmil54/obsidian-writers-cabin/tree/main/Templates)**
 and replace your copy.
 
-### Upgrading to Scriptorium 2
+### Upgrading to Writer's Cabin 2
 
-If you set things up earlier this term (with "Scriptorium: Promote
+If you set things up earlier this term (with "Writer's Cabin: Promote
 Candidates" plus the separate "Zotero Integration" plugin), follow the
 step-by-step instructions in **[UPDATING.md](UPDATING.md)**.
 
@@ -433,14 +433,14 @@ step-by-step instructions in **[UPDATING.md](UPDATING.md)**.
 
 | Symptom | Fix |
 |---|---|
-| "Scriptorium: Literature Note" doesn't appear in the Command Palette | Plugin isn't enabled, the import format isn't set up yet (step 4f), or Obsidian needs a full restart (not just a reload). If you upgraded, look for "Scriptorium: …" — the old "Zotero Integration: …" names are gone. |
-| An import made an empty note titled with just the citekey (e.g. `smith2023learning`) | That came from the old generic "Import notes" command, which ignores your template (Scriptorium 2.0.1 and later no longer have it). Delete the empty note and use the command named after your import format ("Scriptorium: Literature Note"). |
+| "Writer's Cabin: Literature Note" doesn't appear in the Command Palette | Plugin isn't enabled, the import format isn't set up yet (step 4f), or Obsidian needs a full restart (not just a reload). If you upgraded, look for "Writer's Cabin: …" — the old "Zotero Integration: …" names are gone. |
+| An import made an empty note titled with just the citekey (e.g. `smith2023learning`) | That came from the old generic "Import notes" command, which ignores your template (Writer's Cabin 2.0.1 and later no longer have it). Delete the empty note and use the command named after your import format ("Writer's Cabin: Literature Note"). |
 | Every Zotero command appears twice | The old "Zotero Integration" plugin is still on — turn it off in Settings → Community plugins. |
 | Import or sync fails / "could not connect to Zotero" / "is Zotero running?" | Zotero desktop must be running. Check Zotero → Settings → Advanced → "Allow other applications to communicate with Zotero" is checked. |
 | Sync says "No new highlights" but you just highlighted | The highlights were made in another PDF app (Preview, Adobe) — make them in **Zotero's** PDF reader. Also check that the note you have open is the literature note for that paper. |
-| "open pdf" in the syllabus says you haven't made the literature note yet, but you have | The note's name doesn't match the syllabus link. If it's named by citation key (like `cai2009`), run **"Scriptorium: Name literature notes by title"**; if you renamed it, rename it back to the title shown in the syllabus link. |
+| "open pdf" in the syllabus says you haven't made the literature note yet, but you have | The note's name doesn't match the syllabus link. If it's named by citation key (like `cai2009`), run **"Writer's Cabin: Name literature notes by title"**; if you renamed it, rename it back to the title shown in the syllabus link. |
 | "open pdf" says it couldn't find a PDF | Make sure Zotero is open, and that the reading has its PDF attached in your Zotero library (re-import the class readings file from Canvas if it's missing). |
-| A syllabus link stays dimmed after you made the note | The note's name has to match the link exactly. If your notes are named by citation key (like `cai2009`), run **"Scriptorium: Name literature notes by title"** — it renames them and fixes your import format. Otherwise rename the note to the title shown in the link. |
+| A syllabus link stays dimmed after you made the note | The note's name has to match the link exactly. If your notes are named by citation key (like `cai2009`), run **"Writer's Cabin: Name literature notes by title"** — it renames them and fixes your import format. Otherwise rename the note to the title shown in the link. |
 | A syllabus link is green but you haven't written anything | Anything typed in the note body counts — check for a stray word or line. Filling in the top section (your name, course, date read) doesn't count. |
 | Readings import into Zotero without PDFs | When importing the class readings file, choose **"Copy files to the Zotero storage folder"**, and import the `.rdf` from inside the unzipped folder (the `files` folder must sit next to it). |
 | Sync says the note "has no citekey in its frontmatter" | Sync only works in a literature note created by the import command, which records the paper's citekey at the top of the note. Don't delete the `citekey:` line. |
@@ -448,7 +448,7 @@ step-by-step instructions in **[UPDATING.md](UPDATING.md)**.
 | A quote I deleted from the note came back after syncing | Syncing adds any highlight that isn't in the note yet. To remove a quote for good, delete the highlight in Zotero too. |
 | A highlight you deleted in Zotero is still in the note | Syncing only *adds* quotes; it never removes them. Delete the quote in Obsidian by hand. |
 | Citation key or reference comes out blank, or shows `{{citekey}}` literally | Better BibTeX isn't installed, or Zotero wasn't restarted after installing it. |
-| Import errors on a paper with no publication year | Fixed as of the current template — if you're on an older copy, update to the latest from [the class repo](https://github.com/kevinmil54/obsidian-scriptorium/tree/main/Templates). |
-| Checking a candidate box just crosses out the text — no new note appears | The "Scriptorium" plugin isn't enabled, the note's frontmatter is missing `tags: [literature-note]`, or the heading isn't exactly `## Permanent note candidates`. |
-| BRAT can't find the plugin, or "Latest version" won't install | Double-check the repo name is exactly `kevinmil54/obsidian-scriptorium`. If "Latest version" fails, pick the specific version number from the dropdown instead. |
+| Import errors on a paper with no publication year | Fixed as of the current template — if you're on an older copy, update to the latest from [the class repo](https://github.com/kevinmil54/obsidian-writers-cabin/tree/main/Templates). |
+| Checking a candidate box just crosses out the text — no new note appears | The "Writer's Cabin" plugin isn't enabled, the note's frontmatter is missing `tags: [literature-note]`, or the heading isn't exactly `## Permanent note candidates`. |
+| BRAT can't find the plugin, or "Latest version" won't install | Double-check the repo name is exactly `kevinmil54/obsidian-writers-cabin`. If "Latest version" fails, pick the specific version number from the dropdown instead. |
 | Reference style isn't APA | You likely set the "Citation Style" (used for inline citations) instead of the **Import Format's own "Bibliography Style"** field — these are two separate settings in the plugin. |

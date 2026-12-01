@@ -1,7 +1,7 @@
 {
-  "name": "scriptorium",
-  "version": "3.0.0",
-  "description": "Scriptorium Obsidian plugin: from reading to writing — Zotero import + highlight sync + promote candidates + writing log",
+  "name": "writers-cabin",
+  "version": "3.0.1",
+  "description": "Writer's Cabin Obsidian plugin: from reading to writing — Zotero import + highlight sync + promote candidates + writing log",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",

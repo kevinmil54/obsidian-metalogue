@@ -1,10 +1,10 @@
-# Scriptorium: a tutorial
+# Writer's Cabin: a tutorial
 
 This walks through what the plugin does, in the order you'd use it, and what is happening underneath each step. It's written for you as the author and instructor. For what students see, read `STUDENT-SETUP-GUIDE.md`.
 
 ## 1. The idea
 
-Scriptorium supports a note-taking workflow with four kinds of notes:
+Writer's Cabin supports a note-taking workflow with four kinds of notes:
 
 ```
 Literature note → Permanent notes → Synthesis note
@@ -21,7 +21,7 @@ The plugin automates the mechanical steps between these. It does not do the thin
 ## 2. What it connects to
 
 - **Zotero 7** with the **Better BibTeX** plugin, and Zotero's "Allow other applications to communicate with Zotero" setting on. The plugin asks Better BibTeX for citations and items over `http://127.0.0.1:23119`. Nothing leaves your computer for this.
-- **pdfannots2json**, a small program that reads highlights out of a PDF. Scriptorium downloads it once (Settings → Scriptorium → PDF Utility), checks it against a built-in SHA-256 checksum, and stores it in the plugin's own folder. It's optional. Highlights made in Zotero's own reader don't need it; reading annotations out of PDF files does.
+- **pdfannots2json**, a small program that reads highlights out of a PDF. Writer's Cabin downloads it once (Settings → Writer's Cabin → PDF Utility), checks it against a built-in SHA-256 checksum, and stores it in the plugin's own folder. It's optional. Highlights made in Zotero's own reader don't need it; reading annotations out of PDF files does.
 - **Desktop only.** Mobile Obsidian can't talk to Zotero or run the helper.
 
 ## 3. Importing a paper
@@ -75,13 +75,13 @@ Project notes (`type: project`) work the same way with **Cite a permanent note h
 
 ## 6a. Projects
 
-**New project** asks for a category and a name and makes a folder with a project note and a metalog (a dated log of your work). The metalog's **▶️ Start** and **🛑 Stop** links time each writing session; Stop shows the session and the project's total, and each session is saved as a row in `Projects/project-time-log.csv`. Categories, folders, templates and the log path are in Settings > Scriptorium > Projects.
+**New project** asks for a category and a name and makes a folder with a project note and a metalog (a dated log of your work). The metalog's **▶️ Start** and **🛑 Stop** links time each writing session; Stop shows the session and the project's total, and each session is saved as a row in `Projects/project-time-log.csv`. Categories, folders, templates and the log path are in Settings > Writer's Cabin > Projects.
 
 ## 7. For instructors: running a class
 
 1. **Export readings from Zotero** as Zotero RDF, with files, without notes, without annotations. Students import it into their own Zotero.
-2. **Make the class copy of your syllabus:** run **Make class copy of syllabus** on your master. It writes `<name> - student copy.md` with your personal `zotero://` links rewritten to `obsidian://scriptorium?open-pdf=<literature note title>`. On a student's machine that opens *their* copy of the PDF through *their* literature note. Re-run it after every syllabus edit.
-3. **Progress colors:** links to literature notes turn different colors as a student works. Untouched, highlights synced, worked. Override with `--scr-lit-highlights-color` and `--scr-lit-worked-color`.
+2. **Make the class copy of your syllabus:** run **Make class copy of syllabus** on your master. It writes `<name> - student copy.md` with your personal `zotero://` links rewritten to `obsidian://writers-cabin?open-pdf=<literature note title>`. On a student's machine that opens *their* copy of the PDF through *their* literature note. Re-run it after every syllabus edit.
+3. **Progress colors:** links to literature notes turn different colors as a student works. Untouched, highlights synced, worked. Override with `--cabin-lit-highlights-color` and `--cabin-lit-worked-color`.
 4. **Weekly upload:** a link under each `Week N` heading zips that week's literature notes, with the student's name in the file name. It saves to `Uploads/` and shows it in Finder or Explorer, ready for Canvas.
 5. **Mid-term fixes:** give students a folder of new or revised notes. **Bring in course update** adds new notes, replaces blank ones, and leaves anything a student has written in.
 6. **Housekeeping commands:** **Fill in Zotero links in literature notes**, **Name literature notes by title**, and **Update literature-note template** (which backs up the old file first).

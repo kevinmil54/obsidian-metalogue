@@ -39,11 +39,11 @@ describe('makeClassCopy', () => {
 
   test('links name the literature note on the same line, safely encoded', () => {
     expect(text).toContain(
-      '[open pdf](obsidian://scriptorium?open-pdf=Most%20people%20are%20not%20WEIRD) · Literature note: [[Most people are not WEIRD]]'
+      '[open pdf](obsidian://writers-cabin?open-pdf=Most%20people%20are%20not%20WEIRD) · Literature note: [[Most people are not WEIRD]]'
     );
     // Parentheses would otherwise end the Markdown link early; the alias is dropped.
     expect(text).toContain(
-      '(obsidian://scriptorium?open-pdf=Beyond%20Parental%20Control%20%28and%29%20Authoritarian%20Parenting%20Style)'
+      '(obsidian://writers-cabin?open-pdf=Beyond%20Parental%20Control%20%28and%29%20Authoritarian%20Parenting%20Style)'
     );
     // Accented characters and periods survive a round trip.
     const holzer = /open-pdf=([^)]+)\) · Literature note: \[\[Everyone/.exec(text)![1];
@@ -58,7 +58,7 @@ describe('makeClassCopy', () => {
   });
 
   test('adds a do-not-edit banner after the frontmatter and leaves the rest alone', () => {
-    expect(text.startsWith('---\ntags: [teaching, ed359, syllabus]\n---\n\n%% Student copy made by Scriptorium from [[Syllabus - ED 359]] on 2026-10-04.')).toBe(true);
+    expect(text.startsWith('---\ntags: [teaching, ed359, syllabus]\n---\n\n%% Student copy made by Writer’s Cabin from [[Syllabus - ED 359]] on 2026-10-04.')).toBe(true);
     expect(text).toContain('# ED 359\n\n*Readings:*');
   });
 });
@@ -66,7 +66,7 @@ describe('makeClassCopy', () => {
 test('openPdfUrl and linktextOf', () => {
   expect(linktextOf('Title#Section|Alias')).toBe('Title');
   expect(openPdfUrl("It's (fine)!")).toBe(
-    'obsidian://scriptorium?open-pdf=It%27s%20%28fine%29%21'
+    'obsidian://writers-cabin?open-pdf=It%27s%20%28fine%29%21'
   );
 });
 
@@ -100,7 +100,7 @@ describe('makeClassCopy with student-side note names', () => {
   });
 
   test('"open pdf" uses the student-side name', () => {
-    expect(text).toContain('(obsidian://scriptorium?open-pdf=Most%20people%20are%20not%20WEIRD.)');
+    expect(text).toContain('(obsidian://writers-cabin?open-pdf=Most%20people%20are%20not%20WEIRD.)');
     expect(text).toContain('open-pdf=The%20Developmental%20Niche%20-%20A%20Conceptualization');
   });
 

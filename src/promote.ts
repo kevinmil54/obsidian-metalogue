@@ -1,6 +1,6 @@
 import { errorMessage } from './errors';
 /*
- * Scriptorium: Promote Candidates
+ * Writer’s Cabin: Promote Candidates
  *
  * Watches literature notes (frontmatter tag "literature-note") for checked
  * boxes under "## Permanent note candidates". Checking a box creates a new
@@ -265,7 +265,7 @@ export class Promoter {
     const run = (file: TAbstractFile | null) => {
       if (!file) return;
       this.handleModify(file).catch((e) =>
-        console.error('Scriptorium promote:', e)
+        console.error('Writer’s Cabin promote:', e)
       );
     };
     this.plugin.registerEvent(this.plugin.app.vault.on('modify', run));
@@ -328,7 +328,7 @@ export class Promoter {
             changed = true;
             new Notice(`Added to "${target.basename}".`);
           } catch (e) {
-            console.error('Scriptorium promote failed:', e);
+            console.error('Writer’s Cabin promote failed:', e);
           }
           continue;
         }
@@ -342,8 +342,8 @@ export class Promoter {
           lines[i] = `${m[1]}${promotedLink(newFile.basename, title)}`;
           promoted++;
         } catch (e) {
-          console.error('Scriptorium promote failed:', e);
-          new Notice(`Scriptorium: couldn't create note "${title}" — ${errorMessage(e)}`);
+          console.error('Writer’s Cabin promote failed:', e);
+          new Notice(`Writer’s Cabin: couldn't create note "${title}" — ${errorMessage(e)}`);
         }
         i = nextIdx - 1; // skip the detail lines we already consumed (kept as-is in this note)
       }
@@ -431,7 +431,7 @@ export class Promoter {
 
     if (templatePath) {
       console.warn(
-        `Scriptorium promote: template not found at "${templatePath}", using built-in fallback.`
+        `Writer’s Cabin promote: template not found at "${templatePath}", using built-in fallback.`
       );
     }
     return [

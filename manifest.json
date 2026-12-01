@@ -1,7 +1,7 @@
 {
-  "id": "scriptorium",
-  "name": "Scriptorium",
-  "version": "3.0.0",
+  "id": "writers-cabin",
+  "name": "Writer's Cabin",
+  "version": "3.0.1",
   "minAppVersion": "1.13.0",
   "description": "From reading to writing: import papers from Zotero into literature notes, sync your Zotero highlights in as quotes with page numbers, promote checked candidates into permanent notes, and keep a log of your writing process.",
   "author": "Kevin Miller",

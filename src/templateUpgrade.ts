@@ -89,7 +89,7 @@ function patchPdfLink(current: string, bundled: string): string {
 }
 
 // Returns the upgraded template, or null when there's nothing to do: it's
-// already current, or it isn't a Scriptorium literature-note template (no
+// already current, or it isn't a Writer’s Cabin literature-note template (no
 // Quotes section) and so isn't ours to rewrite.
 export function upgradeTemplateText(
   current: string,
@@ -115,9 +115,9 @@ function hasSettings(head: string): boolean {
 
 export function backupPathFor(path: string, exists: (p: string) => boolean) {
   const stem = path.replace(/\.md$/i, '');
-  let candidate = `${stem} (before Scriptorium update).md`;
+  let candidate = `${stem} (before Writer’s Cabin update).md`;
   for (let n = 2; exists(candidate); n++) {
-    candidate = `${stem} (before Scriptorium update, ${n}).md`;
+    candidate = `${stem} (before Writer’s Cabin update, ${n}).md`;
   }
   return candidate;
 }
