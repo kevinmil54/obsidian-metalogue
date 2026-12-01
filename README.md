@@ -27,8 +27,8 @@ the whole loop:
   in a note tagged `literature-note` creates a permanent note from a
   template and turns the line into a link to it.
 - **Projects.** A **New project** command asks for a category and a name and
-  makes the project's folder, its project note and a project letter. **▶️
-  Start** and **🛑 Stop** links in the letter time each writing session and
+  makes the project's folder, its project note and a metalog (a dated log of
+  your work). **▶️ Start** and **🛑 Stop** links in the metalog time each writing session and
   keep a log you can open in a spreadsheet.
 
 Students' setup instructions: [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md).
@@ -163,7 +163,7 @@ your own vault, with your own `zotero://open-pdf/...` links (they work only
 on your computer). Open it and run **"Scriptorium: Make class copy of
 syllabus."** It writes `<syllabus name> - student copy.md` next to it, with
 every Zotero link rewritten to
-`obsidian://second-reader?open-pdf=<literature note title>` — the literature
+`obsidian://scriptorium?open-pdf=<literature note title>` — the literature
 note named on the same line (the link after "Literature note:", else the
 line's first `[[link]]`). On a student's computer that opens *their* copy:
 the note's `pdf:` property, or, for notes made before 2.2, the PDF found in
@@ -182,7 +182,7 @@ notes the way the syllabus links do (e.g. `Literature notes/{{title}}.md`).
 
 **Packaging links.** The class copy also gets a line under every `Week N`
 heading (any heading level) whose section links to a note:
-`[Package my Week N literature notes for upload](obsidian://second-reader?package-week=N&syllabus=<copy name>)`.
+`[Package my Week N literature notes for upload](obsidian://scriptorium?package-week=N&syllabus=<copy name>)`.
 On a student's computer it collects the literature notes linked in that
 week's section that the student has made, writes
 `Uploads/<course> Week NN literature notes - <student name>.zip` (the notes
@@ -255,28 +255,30 @@ Images and other files are added only where nothing with that name exists, and t
 
 ## Projects
 
-- **New project** (command, or a link `obsidian://second-reader?new-project=1`
+- **New project** (command, or a link `obsidian://scriptorium?new-project=1`
   anywhere in the vault) asks for a category, then a name. It makes a folder
   for the project, a project note from the category's template, and
-  `<name> - letter.md` from the project letter template, then opens the
+  `<name> - metalog.md` from the metalog template, then opens the
   project note. The category is saved in the project note's `category:`
   property, so it can change later without moving anything. A template that
   uses Templater is run through Templater, with the name, category and output
   type in `window.scrNewProject` so it can skip its own prompts.
-- **The project letter** is a dated log of your work on the project. Its
-  **▶️ Start** link (`obsidian://second-reader?project-timer=start`) starts a
+- **The metalog** is a dated log of your work on the project. Its
+  **▶️ Start** link (`obsidian://scriptorium?project-timer=start`) starts a
   session and adds a timed entry for today. **🛑 Stop**
   (`…?project-timer=stop`) ends it and shows the session's length and the
   project's total; pressing Stop again shows the last session. A session left
   open more than four hours asks whether to count it. The commands **Start a
-  session in this project letter** and **Stop the session in this project
-  letter** do the same, and **Add or update Start/Stop links in this project
-  letter** adds the links to an older letter.
+  session in this metalog** and **Stop the session in this metalog** do the
+  same, and **Add or update Start/Stop links in this metalog** adds the links
+  to a metalog made without them (project letters made by earlier versions
+  included — they keep working as metalogs).
 - Each session is a row in a CSV file (default
-  `Projects/project-time-log.csv`): project, category, letter, start, end and
+  `Projects/project-time-log.csv`): project, category, letter (the metalog's
+  path), start, end and
   minutes, in local time.
 - Settings: Projects (categories, one per line as `Name` or
-  `Name | folder | template`; projects folder; project note and letter
+  `Name | folder | template`; projects folder; project note and metalog
   templates; time log path). The default categories are Talks, Academic
   writing, Substack posts, Programming, Other academic and Personal.
 

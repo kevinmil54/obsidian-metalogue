@@ -1,5 +1,5 @@
 // Projects: a "New project" command (category, then name) and a timer for
-// project letters. Start and Stop are links in the letter
+// metalogs (each project's dated work log). Start and Stop are links in the metalog
 // (obsidian://scriptorium?project-timer=start|stop) and commands. Each
 // session is one row in a CSV log in the vault, for later analysis.
 
@@ -130,7 +130,7 @@ export class ProjectTools {
     });
     this.plugin.addCommand({
       id: 'project-timer-start',
-      name: 'Start a session in this project letter',
+      name: 'Start a session in this metalog',
       checkCallback: (checking) => {
         if (!this.activeLetter()) return false;
         if (!checking) void this.timer('start');
@@ -139,7 +139,7 @@ export class ProjectTools {
     });
     this.plugin.addCommand({
       id: 'project-timer-stop',
-      name: 'Stop the session in this project letter',
+      name: 'Stop the session in this metalog',
       checkCallback: (checking) => {
         if (!this.activeLetter()) return false;
         if (!checking) void this.timer('stop');
@@ -148,7 +148,7 @@ export class ProjectTools {
     });
     this.plugin.addCommand({
       id: 'project-letter-timer-links',
-      name: 'Add or update Start/Stop links in this project letter',
+      name: 'Add or update Start/Stop links in this metalog',
       checkCallback: (checking) => {
         const f = this.activeLetter();
         if (!f) return false;
@@ -200,10 +200,10 @@ export class ProjectTools {
       const letterText = withTimerLinks(
         fillPlaceholders(
           letterTemplate ? await this.app.vault.read(letterTemplate) : BUILT_IN_LETTER,
-          { date: today, project: name, topics: '', title: `${name} - letter` }
+          { date: today, project: name, topics: '', title: `${name} - metalog` }
         )
       );
-      await this.app.vault.create(normalizePath(`${folderPath}/${name} - letter.md`), letterText);
+      await this.app.vault.create(normalizePath(`${folderPath}/${name} - metalog.md`), letterText);
 
       await this.app.workspace.getLeaf(false).openFile(note);
       new Notice(`New project: ${folderPath}`);
@@ -291,7 +291,7 @@ export class ProjectTools {
     try {
       const file = this.activeLetter();
       if (!file) {
-        new Notice('Open a project letter to use the timer.');
+        new Notice('Open a metalog to use the timer.');
         return;
       }
       if (action === 'start') await this.start(file, now);
@@ -364,7 +364,7 @@ export class ProjectTools {
           `${info.project}: ${fmtDur(projectMinutes(rows, info.project))} in all.`,
         8000
       );
-    } else new Notice('No sessions recorded for this letter yet.');
+    } else new Notice('No sessions recorded for this metalog yet.');
   }
 
   // ---- helpers ----
