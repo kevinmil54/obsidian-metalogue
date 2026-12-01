@@ -26,6 +26,9 @@ the whole loop:
 - **Promote candidates.** Checking a box under `## Permanent note candidates`
   in a note tagged `literature-note` creates a permanent note from a
   template and turns the line into a link to it.
+- **Synthesis notes.** A synthesis note collects all the permanent notes on
+  a given topic, which can then be organized to create a note containing
+  what you know on that topic.
 - **Projects.** A **New project** command asks for a category and a name and
   makes the project's folder, its project note and a metalog (a dated log of
   your work). **▶️ Start** and **🛑 Stop** links in the metalog time each writing session and
@@ -287,8 +290,9 @@ The logic is in `src/projectsCore.ts` (covered by `projects.test.ts`);
 
 ## Synthesis notes
 
-A synthesis note gathers what you think about one topic from the permanent
-notes that share it. Writer's Cabin creates the note and keeps one list in it:
+A synthesis note collects all the permanent notes on a given topic, which
+can then be organized to create a note containing what you know on that
+topic. Writer's Cabin creates the note and keeps one list in it:
 the permanent notes on the topic that the note does not link to yet. As you
 cite a permanent note in your own writing, it leaves the list. Everything
 else in the note is yours and is never changed or reordered.
