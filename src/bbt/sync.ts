@@ -1,4 +1,4 @@
-// Writer’s Cabin: merge freshly rendered import output into an existing note
+// Metalogue: merge freshly rendered import output into an existing note
 // without touching anything the student wrote.
 //
 // Only `%% begin <id> %% ... %% end <id> %%` persist blocks are plugin-owned.

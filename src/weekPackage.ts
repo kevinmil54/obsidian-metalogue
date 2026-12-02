@@ -1,7 +1,7 @@
 // Packaging a week's literature notes for upload (to Canvas, say).
 //
 // The student copy of a syllabus gets a link under each "Week N" heading:
-// obsidian://writers-cabin?package-week=N&syllabus=<note>. Clicking it copies
+// obsidian://metalogue?package-week=N&syllabus=<note>. Clicking it copies
 // the literature notes linked in that week's section into one folder, zips
 // the folder, and shows the zip in Finder or Explorer. Only notes the student
 // has made are included; readings without a note are listed in the notice.

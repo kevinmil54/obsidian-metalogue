@@ -11,7 +11,7 @@ import { splitLeadingComments } from './templateSettings';
 export type LitNoteState = 'untouched' | 'highlights' | 'worked';
 
 export const TEMPLATE_VERSION_SEPARATOR =
-  '<<<WRITERS-CABIN-TEMPLATE-VERSION>>>';
+  '<<<METALOGUE-TEMPLATE-VERSION>>>';
 
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/;
 const NOTE_PERSIST_BLOCK = /%% begin (.+?) %%[\w\W]*?%% end \1 %%/g;

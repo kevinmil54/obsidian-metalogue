@@ -1,6 +1,6 @@
 // Projects: a "New project" command (category, then name) and a timer for
-// metalogs (each project's dated work log). Start and Stop are links in the metalog
-// (obsidian://writers-cabin?project-timer=start|stop) and commands. Each
+// metalogues (each project's dated work log). Start and Stop are links in the metalogue
+// (obsidian://metalogue?project-timer=start|stop) and commands. Each
 // session is one row in a CSV log in the vault, for later analysis.
 
 import { App, Modal, Notice, Plugin, Setting, SuggestModal, TFile, TFolder, normalizePath } from 'obsidian';
@@ -130,7 +130,7 @@ export class ProjectTools {
     });
     this.plugin.addCommand({
       id: 'project-timer-start',
-      name: 'Start a session in this metalog',
+      name: 'Start a session in this metalogue',
       checkCallback: (checking) => {
         if (!this.activeLetter()) return false;
         if (!checking) void this.timer('start');
@@ -139,7 +139,7 @@ export class ProjectTools {
     });
     this.plugin.addCommand({
       id: 'project-timer-stop',
-      name: 'Stop the session in this metalog',
+      name: 'Stop the session in this metalogue',
       checkCallback: (checking) => {
         if (!this.activeLetter()) return false;
         if (!checking) void this.timer('stop');
@@ -148,7 +148,7 @@ export class ProjectTools {
     });
     this.plugin.addCommand({
       id: 'project-letter-timer-links',
-      name: 'Add or update Start/Stop links in this metalog',
+      name: 'Add or update Start/Stop links in this metalogue',
       checkCallback: (checking) => {
         const f = this.activeLetter();
         if (!f) return false;
@@ -169,7 +169,7 @@ export class ProjectTools {
     try {
       const cats = this.categories();
       if (!cats.length) {
-        new Notice('Add project categories in Settings > Writer’s Cabin first.');
+        new Notice('Add project categories in Settings > Metalogue first.');
         return;
       }
       const cat = await choose(
@@ -204,22 +204,23 @@ export class ProjectTools {
       const letterText = withTimerLinks(
         fillPlaceholders(
           letterTemplate ? await this.app.vault.read(letterTemplate) : BUILT_IN_LETTER,
-          { date: today, project: name, topics: '', title: `${name} - metalog` }
+          { date: today, project: name, topics: '', title: `${name} - metalogue` }
         )
       );
-      await this.app.vault.create(normalizePath(`${folderPath}/${name} - metalog.md`), letterText);
+      await this.app.vault.create(normalizePath(`${folderPath}/${name} - metalogue.md`), letterText);
 
       await this.app.workspace.getLeaf(false).openFile(note);
       new Notice(`New project: ${folderPath}`);
     } catch (e) {
-      console.error('Writer’s Cabin: new project failed', e);
+      console.error('Metalogue: new project failed', e);
       new Notice(`Couldn't make the project: ${e instanceof Error ? e.message : String(e)}`, 10000);
     }
   }
 
   // Templater templates go through Templater, with the name, category and
-  // output type in window.cabinNewProject so the template can skip its prompts
-  // (window.srNewProject stays as an alias for templates written pre-3.0).
+  // output type in window.metalogueNewProject so the template can skip its
+  // prompts (window.cabinNewProject and window.srNewProject stay as aliases
+  // for templates written under the plugin's earlier names).
   // Plain templates get {{title}}, {{date}}, {{project}} and {{category}}.
   private async createProjectNote(cat: Category, name: string, folder: TFolder, today: string) {
     const template = this.fileAt(cat.template);
@@ -232,13 +233,19 @@ export class ProjectTools {
       const templater = tp?.templater;
       const create = templater?.create_new_note_from_template;
       if (templater && create) {
-        const w = window as unknown as { cabinNewProject?: unknown; srNewProject?: unknown };
-        w.cabinNewProject = { name, category: cat.name, outputType: outputTypeFor(cat.name) };
-        w.srNewProject = w.cabinNewProject;
+        const w = window as unknown as {
+          metalogueNewProject?: unknown;
+          cabinNewProject?: unknown;
+          srNewProject?: unknown;
+        };
+        w.metalogueNewProject = { name, category: cat.name, outputType: outputTypeFor(cat.name) };
+        w.cabinNewProject = w.metalogueNewProject;
+        w.srNewProject = w.metalogueNewProject;
         try {
           const f = await create.call(templater, template, folder, name, false);
           if (f) return f;
         } finally {
+          delete w.metalogueNewProject;
           delete w.cabinNewProject;
           delete w.srNewProject;
         }
@@ -295,13 +302,13 @@ export class ProjectTools {
     try {
       const file = this.activeLetter();
       if (!file) {
-        new Notice('Open a metalog to use the timer.');
+        new Notice('Open a metalogue to use the timer.');
         return;
       }
       if (action === 'start') await this.start(file, now);
       else await this.stop(file, now);
     } catch (e) {
-      console.error('Writer’s Cabin: project timer failed', e);
+      console.error('Metalogue: project timer failed', e);
       new Notice(`Timer problem: ${e instanceof Error ? e.message : String(e)}`, 10000);
     }
   }
@@ -368,7 +375,7 @@ export class ProjectTools {
           `${info.project}: ${fmtDur(projectMinutes(rows, info.project))} in all.`,
         8000
       );
-    } else new Notice('No sessions recorded for this metalog yet.');
+    } else new Notice('No sessions recorded for this metalogue yet.');
   }
 
   // ---- helpers ----

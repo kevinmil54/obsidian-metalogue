@@ -17,7 +17,7 @@ export interface TemplateUpgrade {
   missingHighlightImport: boolean;
 }
 
-// Import-format templates that are Writer’s Cabin literature-note templates
+// Import-format templates that are Metalogue literature-note templates
 // but older than the one bundled in the plugin.
 export async function findOutdatedTemplates(
   app: App,

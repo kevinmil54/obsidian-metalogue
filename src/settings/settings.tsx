@@ -325,9 +325,9 @@ export class ZoteroConnectorSettingsTab extends PluginSettingTab {
             },
           },
           {
-            name: 'Metalog template',
+            name: 'Metalogue template',
             desc:
-              'Template for the metalog (the dated work log) that goes with each project. {{date}} and {{project}} are ' +
+              'Template for the metalogue (the dated work log) that goes with each project. {{date}} and {{project}} are ' +
               'filled in, and the Start and Stop links are added if the template doesn’t have them.',
             control: {
               type: 'text',

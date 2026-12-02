@@ -1,6 +1,6 @@
 import { errorMessage } from './errors';
 /*
- * Writer’s Cabin: synthesis notes.
+ * Metalogue: synthesis notes.
  *
  * Watches permanent notes (frontmatter tag "permanent-note") and their
  * `topics:` property. When a topic reaches the minimum number of permanent
@@ -297,12 +297,12 @@ export class Synthesizer {
       if (this.settings().synthesisAutoCreate && only.size) {
         const made = await this.createReady(only, true);
         for (const topic of made) {
-          new Notice(`Writer’s Cabin: created a synthesis note for “${topic}”.`, 8000);
+          new Notice(`Metalogue: created a synthesis note for “${topic}”.`, 8000);
         }
       }
       await this.refreshAll();
     } catch (e) {
-      console.error('Writer’s Cabin synthesis:', e);
+      console.error('Metalogue synthesis:', e);
     } finally {
       this.running = false;
     }
@@ -333,8 +333,8 @@ export class Synthesizer {
         created.add(group.topic.toLowerCase());
         s._synthesisCreatedTopics = Array.from(created);
       } catch (e) {
-        console.error('Writer’s Cabin synthesis failed:', e);
-        new Notice(`Writer’s Cabin: couldn't create a synthesis note for “${group.topic}” — ${errorMessage(e)}`);
+        console.error('Metalogue synthesis failed:', e);
+        new Notice(`Metalogue: couldn't create a synthesis note for “${group.topic}” — ${errorMessage(e)}`);
       }
     }
     if (made.length) await this.save();
@@ -363,7 +363,7 @@ export class Synthesizer {
       body = fillSynthesisTemplate(await app.vault.read(templateFile), topic, noteTitle, today);
       if (body === null) {
         console.warn(
-          `Writer’s Cabin synthesis: template "${templatePath}" has parts the plugin can't fill; using the built-in note.`
+          `Metalogue synthesis: template "${templatePath}" has parts the plugin can't fill; using the built-in note.`
         );
       }
     }

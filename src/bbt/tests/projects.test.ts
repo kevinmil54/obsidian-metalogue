@@ -69,7 +69,7 @@ describe('timer links', () => {
       '---\ntype: project-log\n---\n\n*Writing to: my second reader* · [▶️ Start](obsidian://adv-uri?x) · [🛑 Stop](obsidian://adv-uri?y)\n\n### 2026-11-19\n';
     const out = withTimerLinks(t);
     expect(out).toContain(timerLink('start'));
-    expect(out).toContain('obsidian://writers-cabin?project-timer=stop');
+    expect(out).toContain('obsidian://metalogue?project-timer=stop');
     expect(out).not.toContain('adv-uri');
     expect(withTimerLinks(out)).toBe(out);
   });

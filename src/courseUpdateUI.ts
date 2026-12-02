@@ -57,7 +57,7 @@ export function chooseAndApplyUpdate(host: CourseUpdateHost) {
   }
   const run = (f: TFolder) =>
     applyCourseUpdate(host, f).catch((e) => {
-      console.error('Writer’s Cabin: course update failed', e);
+      console.error('Metalogue: course update failed', e);
       new Notice(`Couldn't bring in the update: ${errorMessage(e)}`, 10000);
     });
   if (folders.length === 1) void run(folders[0]);

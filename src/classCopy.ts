@@ -2,15 +2,15 @@
 //
 // The instructor's `zotero://` links point at items in the instructor's own
 // Zotero library, so they open nothing for students. Each is rewritten to an
-// `obsidian://writers-cabin?open-pdf=<note>` link naming the literature note
+// `obsidian://metalogue?open-pdf=<note>` link naming the literature note
 // on the same line; the plugin resolves that, on the student's machine, to
 // the student's own copy of the paper.
 
-export const PROTOCOL_ACTION = 'writers-cabin';
-// Links written under the plugin's earlier names (Second Reader pre-3.0, and
-// the short-lived Scriptorium 3.0.0) are still sitting in syllabi, student
-// copies and project letters, so those actions keep working.
-export const LEGACY_PROTOCOL_ACTIONS = ['second-reader', 'scriptorium'];
+export const PROTOCOL_ACTION = 'metalogue';
+// Links written under the plugin's earlier names (Second Reader pre-3.0, the
+// short-lived Scriptorium 3.0.0, and Writer's Cabin 3.0.x) are still sitting
+// in syllabi, student copies and metalogues, so those actions keep working.
+export const LEGACY_PROTOCOL_ACTIONS = ['second-reader', 'scriptorium', 'writers-cabin'];
 export const OPEN_PDF_PARAM = 'open-pdf';
 
 const ZOTERO_LINK = /\]\((zotero:\/\/[^)\s]+)\)/g;
@@ -103,7 +103,7 @@ export function makeClassCopy(
   );
 
   const banner =
-    `%% Student copy made by Writer’s Cabin from [[${masterLinktext}]] on ${generatedOn}. ` +
+    `%% Student copy made by Metalogue from [[${masterLinktext}]] on ${generatedOn}. ` +
     `Edit the original and run "Make class copy of syllabus" again rather than editing this copy. %%`;
 
   // After the frontmatter, so the copy keeps working properties.

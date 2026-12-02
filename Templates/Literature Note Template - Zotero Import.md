@@ -1,4 +1,4 @@
-{#- Writer's Cabin settings. These lines never appear in your notes. -#}
+{#- Metalogue settings. These lines never appear in your notes. -#}
 {#- reference-style: apa -#}
 {#- author-info: photos -#}
 ---

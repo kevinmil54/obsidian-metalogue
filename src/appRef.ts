@@ -11,6 +11,6 @@ export function setApp(app: App) {
 }
 
 export function getApp(): App {
-  if (!current) throw new Error('Writer’s Cabin has not finished loading yet.');
+  if (!current) throw new Error('Metalogue has not finished loading yet.');
   return current;
 }

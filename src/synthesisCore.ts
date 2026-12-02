@@ -1,5 +1,5 @@
 /*
- * Writer’s Cabin: synthesis notes (pure logic, no Obsidian imports).
+ * Metalogue: synthesis notes (pure logic, no Obsidian imports).
  *
  * A synthesis note gathers what a student thinks about one topic. The plugin
  * creates the note when enough permanent notes share a topic, and keeps one

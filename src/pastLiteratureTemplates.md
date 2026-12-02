@@ -59,7 +59,7 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -121,7 +121,7 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -190,7 +190,7 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -281,7 +281,7 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -348,7 +348,7 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -417,7 +417,7 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -508,8 +508,8 @@ date-read:
 ## Related notes
 - [[]]
 
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -600,7 +600,7 @@ date-read:
 
 ## Related notes
 - [[]]
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 ---
 title: "{{title}}"
 author: {{authors}}
@@ -804,7 +804,7 @@ date-read:
 
 ## Related notes
 - [[]]
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>
 {#- Second Reader settings. These lines never appear in your notes. -#}
 {#- reference-style: apa -#}
 {#- author-info: photos -#}
@@ -910,4 +910,4 @@ date-read:
 
 ## Related notes
 - [[]]
-<<<WRITERS-CABIN-TEMPLATE-VERSION>>>
+<<<METALOGUE-TEMPLATE-VERSION>>>

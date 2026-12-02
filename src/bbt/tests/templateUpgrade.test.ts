@@ -27,7 +27,7 @@ const BEFORE_NEW_SECTIONS =
     cwd: ROOT,
     encoding: 'utf8',
   });
-// The template students were given with Writer’s Cabin 1.x.
+// The template students were given with Metalogue 1.x.
 const OLD_1X = execSync(
   'git show "1610bfd:Templates/Literature Note Template - Zotero Import.md"',
   { cwd: ROOT, encoding: 'utf8' }
@@ -112,13 +112,13 @@ describe('upgradeTemplateText', () => {
 
 test('backupPathFor never collides', () => {
   const taken = new Set([
-    'Templates/Lit (before Writer’s Cabin update).md',
-    'Templates/Lit (before Writer’s Cabin update, 2).md',
+    'Templates/Lit (before Metalogue update).md',
+    'Templates/Lit (before Metalogue update, 2).md',
   ]);
   expect(backupPathFor('Templates/Lit.md', (p) => taken.has(p))).toBe(
-    'Templates/Lit (before Writer’s Cabin update, 3).md'
+    'Templates/Lit (before Metalogue update, 3).md'
   );
   expect(backupPathFor('Templates/Other.md', () => false)).toBe(
-    'Templates/Other (before Writer’s Cabin update).md'
+    'Templates/Other (before Metalogue update).md'
   );
 });

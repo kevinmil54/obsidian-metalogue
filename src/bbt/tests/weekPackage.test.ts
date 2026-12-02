@@ -25,13 +25,13 @@ No readings.
 1. Doctorow (2025).
    - Essay: [read](https://pluralistic.net/) · Literature note: [[The reverse-centaur's guide to criticizing AI]]
 2. Ahrens (2022).
-   - Zotero: [open pdf](obsidian://writers-cabin?open-pdf=How%20to%20take%20smart%20notes) · Literature note: [[How to take smart notes|Ahrens 2022]]
+   - Zotero: [open pdf](obsidian://metalogue?open-pdf=How%20to%20take%20smart%20notes) · Literature note: [[How to take smart notes|Ahrens 2022]]
 3. See also [[Class 02 - 2026-09-09 - Student]] and ![[diagram.png]]
 
 #### Week 3 (Sept 16): Models of Human Thriving
 
 1. Ryff (1989).
-   - Zotero: [open pdf](obsidian://writers-cabin?open-pdf=Happiness) · Literature note: [[Happiness Is Everything]]
+   - Zotero: [open pdf](obsidian://metalogue?open-pdf=Happiness) · Literature note: [[Happiness Is Everything]]
 2. Ryff again: [[Happiness Is Everything#Summary]]
 
 ### PART 2: TECHNOLOGY (Weeks 5–8)
@@ -99,7 +99,7 @@ describe('addPackageLinks', () => {
 
   test('the link is a well-formed obsidian URL', () => {
     expect(packageWeekUrl(2, copy)).toBe(
-      'obsidian://writers-cabin?package-week=2&syllabus=Syllabus%20-%20ED%20336%20Thriving%20Fall%202026%20-%20student%20copy'
+      'obsidian://metalogue?package-week=2&syllabus=Syllabus%20-%20ED%20336%20Thriving%20Fall%202026%20-%20student%20copy'
     );
   });
 

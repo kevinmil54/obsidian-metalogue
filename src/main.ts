@@ -90,7 +90,7 @@ function openExternal(url: string) {
 const citationCommandIDPrefix = 'zdc-';
 const exportCommandIDPrefix = 'zdc-exp-';
 
-// Plugins whose Zotero settings Writer’s Cabin imports on first run, in order
+// Plugins whose Zotero settings Metalogue imports on first run, in order
 // of preference: the community Zotero Integration plugin students set up
 // before, then the short-lived Nota Bene fork.
 const LEGACY_ZOTERO_PLUGIN_IDS = [
@@ -98,10 +98,10 @@ const LEGACY_ZOTERO_PLUGIN_IDS = [
   'nota-bene-zotero',
 ];
 
-// The plugin's ids before it became Writer’s Cabin (newest first). A fresh
+// The plugin's ids before it became Metalogue (newest first). A fresh
 // install imports the first one's settings it finds, so the switch needs no
 // re-setup.
-const OLD_PLUGIN_IDS = ['scriptorium', 'second-reader-promote'];
+const OLD_PLUGIN_IDS = ['writers-cabin', 'scriptorium', 'second-reader-promote'];
 
 const DEFAULT_SETTINGS: ZoteroConnectorSettings = {
   ...DEFAULT_PROMOTE_SETTINGS,
@@ -193,9 +193,9 @@ export default class ZoteroConnector extends Plugin {
       },
     });
 
-    // Syllabus "open pdf" links: obsidian://writers-cabin?open-pdf=<note>
-    // Syllabus "package" links: obsidian://writers-cabin?package-week=N&syllabus=<note>
-    // Project links: obsidian://writers-cabin?project-timer=start|stop and ?new-project=1
+    // Syllabus "open pdf" links: obsidian://metalogue?open-pdf=<note>
+    // Syllabus "package" links: obsidian://metalogue?package-week=N&syllabus=<note>
+    // Project links: obsidian://metalogue?project-timer=start|stop and ?new-project=1
     // The obsidian://second-reader form, written by pre-3.0 versions into
     // syllabi and project letters, is handled identically.
     const handleProtocol = (params: ObsidianProtocolData) => {
@@ -211,7 +211,7 @@ export default class ZoteroConnector extends Plugin {
           new Notice('Open your syllabus and use the packaging link under the week you want.');
         } else {
           packageWeek(this.weekPackageHost(), week, syllabus).catch((e) => {
-            console.error('Writer’s Cabin: packaging failed', e);
+            console.error('Metalogue: packaging failed', e);
             new Notice(`Couldn't package the notes: ${errorMessage(e)}`, 10000);
           });
         }
@@ -267,7 +267,7 @@ export default class ZoteroConnector extends Plugin {
         await this.offerTemplateUpgrade('startup');
         await this.offerNamingFix('startup');
       } catch (e) {
-        console.error('Writer’s Cabin: startup checks failed', e);
+        console.error('Metalogue: startup checks failed', e);
       }
     });
 
@@ -530,7 +530,7 @@ export default class ZoteroConnector extends Plugin {
     if (!note) {
       const command = this.syncFormat()?.name ?? 'Literature Note';
       new Notice(
-        `You haven't made the literature note for "${linktext}" yet. Run "Writer’s Cabin: ${command}", choose this reading, and then click "open pdf" again.`,
+        `You haven't made the literature note for "${linktext}" yet. Run "Metalogue: ${command}", choose this reading, and then click "open pdf" again.`,
         12000
       );
       return;
@@ -668,7 +668,7 @@ export default class ZoteroConnector extends Plugin {
         await this.saveSettings();
       }
       new Notice(
-        'No problem — run "Writer’s Cabin: Name literature notes by title" whenever you\'re ready.',
+        'No problem — run "Metalogue: Name literature notes by title" whenever you\'re ready.',
         8000
       );
       return;
@@ -711,10 +711,10 @@ export default class ZoteroConnector extends Plugin {
 
     const reason =
       trigger === 'sync'
-        ? "Your literature-note template is from an earlier version of Writer’s Cabin, so syncing can't bring in your Zotero highlights until the template is updated."
+        ? "Your literature-note template is from an earlier version of Metalogue, so syncing can't bring in your Zotero highlights until the template is updated."
         : upgrades.some((u) => u.missingHighlightImport)
-        ? 'Your literature-note template is from an earlier version of Writer’s Cabin. Updating it lets your notes bring in Zotero highlights as quotes with page numbers, and adds an "Open PDF" link and a topics property to each new note.'
-        : 'Your literature-note template is from an earlier version of Writer’s Cabin. Updating it adds a topics property to each new note (permanent notes you promote inherit it) and, if missing, an "Open PDF" link so the "open pdf" links in your syllabus can open your own copy of each reading.';
+        ? 'Your literature-note template is from an earlier version of Metalogue. Updating it lets your notes bring in Zotero highlights as quotes with page numbers, and adds an "Open PDF" link and a topics property to each new note.'
+        : 'Your literature-note template is from an earlier version of Metalogue. Updating it adds a topics property to each new note (permanent notes you promote inherit it) and, if missing, an "Open PDF" link so the "open pdf" links in your syllabus can open your own copy of each reading.';
 
     if (!(await askToUpgradeTemplates(this.app, upgrades, reason))) {
       if (trigger === 'startup') {
@@ -723,8 +723,8 @@ export default class ZoteroConnector extends Plugin {
       }
       new Notice(
         trigger === 'sync'
-          ? 'Highlights weren\'t synced. Run "Writer’s Cabin: Update literature-note template" when you\'re ready, then sync again.'
-          : 'No problem — run "Writer’s Cabin: Update literature-note template" whenever you\'re ready.',
+          ? 'Highlights weren\'t synced. Run "Metalogue: Update literature-note template" when you\'re ready, then sync again.'
+          : 'No problem — run "Metalogue: Update literature-note template" whenever you\'re ready.',
         8000
       );
       return false;
@@ -778,7 +778,7 @@ export default class ZoteroConnector extends Plugin {
       const el = view.addAction('highlighter', SYNC_BUTTON_LABEL, () => {
         if (view.file) void this.syncHighlights(view.file);
       });
-      el.addClass('writers-cabin-sync-button');
+      el.addClass('metalogue-sync-button');
       this.noteHeaderButtons.set(view, el);
     }
   }
@@ -838,7 +838,7 @@ export default class ZoteroConnector extends Plugin {
     try {
       await this.fillZoteroLinks(file);
     } catch (e) {
-      console.error('Writer’s Cabin: filling in Zotero links failed', e);
+      console.error('Metalogue: filling in Zotero links failed', e);
     }
   }
 
@@ -855,12 +855,12 @@ export default class ZoteroConnector extends Plugin {
       try {
         if (await this.fillZoteroLinks(file)) changed++;
       } catch (e) {
-        console.error(`Writer’s Cabin: couldn't fill in Zotero links in ${file.path}`, e);
+        console.error(`Metalogue: couldn't fill in Zotero links in ${file.path}`, e);
       }
     }
     if (changed) {
       new Notice(
-        `Writer’s Cabin filled in the Zotero links in ${changed} literature note${changed === 1 ? '' : 's'}. Nothing you wrote was changed.`,
+        `Metalogue filled in the Zotero links in ${changed} literature note${changed === 1 ? '' : 's'}. Nothing you wrote was changed.`,
         10000
       );
     } else if (fromCommand) {
@@ -907,7 +907,7 @@ export default class ZoteroConnector extends Plugin {
     const format = this.syncFormat();
     if (!format) {
       new Notice(
-        'Set up an import format in the Writer’s Cabin settings first.'
+        'Set up an import format in the Metalogue settings first.'
       );
       return;
     }
@@ -1020,8 +1020,8 @@ export default class ZoteroConnector extends Plugin {
     await this.saveData(this.settings);
     if (added.length) {
       new Notice(
-        `Writer’s Cabin set up ${added.join(' and ')}, using APA 7th edition. ` +
-          'You can change them in Settings → Writer’s Cabin.',
+        `Metalogue set up ${added.join(' and ')}, using APA 7th edition. ` +
+          'You can change them in Settings → Metalogue.',
         10000
       );
     }
@@ -1029,7 +1029,7 @@ export default class ZoteroConnector extends Plugin {
 
   // Students upgrading from the separate Zotero Integration plugin already
   // configured an import format there; copy it over so the upgrade needs no
-  // re-setup. Runs once, and never over formats set up in Writer’s Cabin.
+  // re-setup. Runs once, and never over formats set up in Metalogue.
   async importLegacyZoteroSettings() {
     if (this.settings._importedLegacyZoteroSettings) return;
 
@@ -1049,7 +1049,7 @@ export default class ZoteroConnector extends Plugin {
           ) as Record<string, unknown>;
           // The PDF helper binary lives in the old plugin's folder, so leave
           // its version markers behind and let it download fresh here.
-          // Promote settings are Writer’s Cabin's own and must not be replaced.
+          // Promote settings are Metalogue's own and must not be replaced.
           const zoteroSettings: Record<string, unknown> = { ...legacy };
           for (const key of [
             'exeVersion',
@@ -1063,7 +1063,7 @@ export default class ZoteroConnector extends Plugin {
           importedFrom = id;
           break;
         } catch (e) {
-          console.error(`Writer’s Cabin: couldn't read ${dataPath}`, e);
+          console.error(`Metalogue: couldn't read ${dataPath}`, e);
         }
       }
     }
@@ -1073,7 +1073,7 @@ export default class ZoteroConnector extends Plugin {
 
     if (importedFrom) {
       new Notice(
-        'Writer’s Cabin copied your import format and other Zotero settings from the Zotero Integration plugin.',
+        'Metalogue copied your import format and other Zotero settings from the Zotero Integration plugin.',
         10000
       );
     }
@@ -1084,15 +1084,15 @@ export default class ZoteroConnector extends Plugin {
     if (!enabled) return;
     if (OLD_PLUGIN_IDS.some((id) => enabled.has(id))) {
       new Notice(
-        'Writer’s Cabin is the new name of this plugin. Its old version ' +
-          '(Second Reader or Scriptorium) is still turned on — please turn it ' +
+        'Metalogue is the new name of this plugin. Its old version ' +
+          '(Writers Cabin, Scriptorium or Second Reader) is still turned on — please turn it ' +
           "off and uninstall it (Settings → Community plugins) so the two don't double up.",
         0
       );
     }
     if (LEGACY_ZOTERO_PLUGIN_IDS.some((id) => enabled.has(id))) {
       new Notice(
-        'Writer’s Cabin now includes Zotero import. Please turn off the separate ' +
+        'Metalogue now includes Zotero import. Please turn off the separate ' +
           '"Zotero Integration" plugin (Settings → Community plugins) so you ' +
           "don't get duplicate commands.",
         0
@@ -1111,7 +1111,8 @@ export default class ZoteroConnector extends Plugin {
   }
 
   // First run after installing under the new id: carry over everything from
-  // the plugin's previous install (Second Reader or Scriptorium), minus the
+  // the plugin's previous install (Writer's Cabin, Scriptorium or Second
+  // Reader), minus the
   // PDF helper's version markers (the helper binary lives in the old plugin's
   // folder, so it downloads fresh here).
   async importSecondReaderSettings(): Promise<Partial<ZoteroConnectorSettings> | null> {
@@ -1128,13 +1129,13 @@ export default class ZoteroConnector extends Plugin {
         delete old._exeInternalVersion;
         await this.saveData(old);
         new Notice(
-          'Writer’s Cabin imported your settings from its previous install. ' +
+          'Metalogue imported your settings from its previous install. ' +
             'You can now turn off and uninstall the old plugin (Settings → Community plugins).',
           0
         );
         return old;
       } catch (e) {
-        console.error(`Writer’s Cabin: couldn't import settings from ${dataPath}`, e);
+        console.error(`Metalogue: couldn't import settings from ${dataPath}`, e);
       }
     }
     return null;
@@ -1172,7 +1173,7 @@ export default class ZoteroConnector extends Plugin {
     ) {
       const modal = new LoadingModal(
         getApp(),
-        'Updating Writer’s Cabin PDF utility...'
+        'Updating Metalogue PDF utility...'
       );
       modal.open();
 
