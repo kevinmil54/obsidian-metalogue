@@ -1102,7 +1102,7 @@ export default class ZoteroConnector extends Plugin {
 
   async loadSettings() {
     let loadedSettings = (await this.loadData()) as Partial<ZoteroConnectorSettings> | null;
-    if (!loadedSettings) loadedSettings = await this.importSecondReaderSettings();
+    if (!loadedSettings) loadedSettings = await this.importOldSettings();
 
     this.settings = {
       ...DEFAULT_SETTINGS,
@@ -1115,7 +1115,7 @@ export default class ZoteroConnector extends Plugin {
   // Reader), minus the
   // PDF helper's version markers (the helper binary lives in the old plugin's
   // folder, so it downloads fresh here).
-  async importSecondReaderSettings(): Promise<Partial<ZoteroConnectorSettings> | null> {
+  async importOldSettings(): Promise<Partial<ZoteroConnectorSettings> | null> {
     for (const id of OLD_PLUGIN_IDS) {
       const dataPath = normalizePath(
         `${this.app.vault.configDir}/plugins/${id}/data.json`

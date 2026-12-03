@@ -36,7 +36,7 @@ export const timerLink = (action: 'start' | 'stop') =>
   `obsidian://${PROTOCOL_ACTION}?${PROJECT_TIMER_PARAM}=${action}`;
 export const newProjectLink = () => `obsidian://${PROTOCOL_ACTION}?${NEW_PROJECT_PARAM}=1`;
 export const timerLinksLine = () =>
-  `*Writing log* · [▶️ Start](${timerLink('start')}) · [🛑 Stop](${timerLink('stop')})`;
+  `*Writing to: metalogue note* · [▶️ Start](${timerLink('start')}) · [🛑 Stop](${timerLink('stop')})`;
 
 // Frontmatter types that mark the project note in a project's folder.
 export const PROJECT_NOTE_TYPES = ['project', 'talk-project', 'talk-plan'];
@@ -90,9 +90,10 @@ export function fillPlaceholders(text: string, values: Record<string, string>): 
 // have no timer line. Point the links at the plugin, or add the line.
 export function withTimerLinks(text: string): string {
   const line = timerLinksLine();
-  // Matches the current line and the pre-rename "Writing to: my second reader"
-  // wording still present in letters made by earlier versions.
-  const existing = /^\*Writing (?:log|to: my second reader)\*.*$/m;
+  // Matches the current line, the 4.0.0 "Writing log" line, and the
+  // pre-rename "Writing to: my second reader" wording still present in
+  // letters made by earlier versions.
+  const existing = /^\*Writing (?:log|to: (?:my second reader|metalogue note))\*.*$/m;
   if (existing.test(text)) return text.replace(existing, line);
   const fm = /^---\r?\n[\s\S]*?\r?\n---\r?\n/.exec(text);
   const at = fm ? fm[0].length : 0;

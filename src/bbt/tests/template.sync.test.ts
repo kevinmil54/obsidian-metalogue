@@ -1,4 +1,4 @@
-// End-to-end check of the real Nota Bene literature-note template through the
+// End-to-end check of the real Metalogue literature-note template through the
 // plugin's real Nunjucks environment: import, student types, highlights more,
 // syncs — nothing typed is lost and no quote is duplicated.
 import { readFileSync } from 'fs';
@@ -41,7 +41,7 @@ async function sync(annotations: any[], note: string) {
   return applySync(note, planSync(note, rendered));
 }
 
-describe('Nota Bene template: type-while-highlighting workflow', () => {
+describe('Metalogue template: type-while-highlighting workflow', () => {
   const h1 = annot('AAAA1111', {
     annotatedText: 'Reading is\nthinking',
     pageLabel: '213',

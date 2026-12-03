@@ -1,6 +1,6 @@
 {
   "name": "metalogue",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Metalogue Obsidian plugin: from reading to writing — Zotero import + highlight sync + promote candidates + writing log",
   "main": "main.js",
   "scripts": {

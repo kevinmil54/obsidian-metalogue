@@ -73,9 +73,16 @@ describe('timer links', () => {
     expect(out).not.toContain('adv-uri');
     expect(withTimerLinks(out)).toBe(out);
   });
+  test('replaces a 4.0.0 "Writing log" line, keeping one header', () => {
+    const t = '---\na: 1\n---\n\n*Writing log* · [▶️ Start](obsidian://metalogue?project-timer=start) · [🛑 Stop](obsidian://metalogue?project-timer=stop)\n';
+    const out = withTimerLinks(t);
+    expect(out).toContain('*Writing to: metalogue note*');
+    expect(out).not.toContain('*Writing log*');
+    expect(out.match(/\*Writing /g)).toHaveLength(1);
+  });
   test('adds the line after frontmatter', () => {
     const out = withTimerLinks('---\na: 1\n---\nbody\n');
-    expect(out.startsWith('---\na: 1\n---\n\n*Writing log')).toBe(true);
+    expect(out.startsWith('---\na: 1\n---\n\n*Writing to: metalogue note')).toBe(true);
     expect(out.endsWith('\nbody\n')).toBe(true);
   });
 });
