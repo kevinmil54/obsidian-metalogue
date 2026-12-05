@@ -34,7 +34,6 @@ export const NEW_PROJECT_PARAM = 'new-project';
 
 export const timerLink = (action: 'start' | 'stop') =>
   `obsidian://${PROTOCOL_ACTION}?${PROJECT_TIMER_PARAM}=${action}`;
-export const newProjectLink = () => `obsidian://${PROTOCOL_ACTION}?${NEW_PROJECT_PARAM}=1`;
 export const timerLinksLine = () =>
   `*Writing to: metalogue note* · [▶️ Start](${timerLink('start')}) · [🛑 Stop](${timerLink('stop')})`;
 

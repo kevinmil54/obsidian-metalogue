@@ -19,10 +19,10 @@ unchanged.
 
 ---
 
-# Updating to Metalogue 2
+# Updating from version 1 (Promote Candidates and Zotero Integration)
 
-**Who this is for:** you already set up Metalogue earlier this term —
-you have the **"Metalogue: Promote Candidates"** plugin and the
+**Who this is for:** you set up the plugin in its first version — you
+have the **"Second Reader: Promote Candidates"** plugin and the
 **"Zotero Integration"** plugin in Obsidian. (Setting up for the first time?
 Use [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md) instead.)
 
@@ -37,25 +37,10 @@ changed.
 **Time needed:** about 5 minutes. Works the same on Mac and Windows except
 where noted.
 
-> **Already on Metalogue 2** (your plugin is called just "Second
-> Reader")? You only need these steps:
-> 1. Get the latest version: Command Palette → **BRAT: Check for updates to
->    all beta plugins and UPDATE**, then quit and reopen Obsidian. (If
->    Settings → Community plugins doesn't then show **2.3.0** or higher, do
->    Step 1 below.)
-> 2. When the **"Update your literature-note template?"** window appears,
->    click **Update template**. This adds an **Open PDF** link to new
->    literature notes.
-> 3. If a window asks **"Name your literature notes by title?"**, click
->    **Rename**. (It appears only if your notes are named by citation key,
->    like `cai2009` — the syllabus finds notes by title.)
-> 4. Download the new class syllabus note from Canvas and put it in your
->    vault, replacing the old one. Its links now show your progress by color
->    and its **open pdf** links open your own copy of each reading — see
->    "Using the class syllabus" in
->    [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md).
->
-> That's it — the rest of this page is for students coming from version 1.
+> **Already on version 2 or later** (your plugin is called "Second Reader"
+> or "Writers Cabin")? Follow **Updating to Metalogue 4** at the top of
+> this page instead. The rest of this page is for students coming from
+> version 1.
 
 **Before you start:** make sure the **Zotero** app is open.
 

@@ -1,6 +1,5 @@
 import { errorMessage } from './errors';
 import { findWeekHeadings, nextClassWeek } from './syllabusWeek';
-import Fuse from 'fuse.js';
 import {
   EditableFileView,
   Events,
@@ -69,7 +68,6 @@ import {
 import { ZoteroConnectorSettingsTab } from './settings/settings';
 import {
   CitationFormat,
-  CiteKeyExport,
   ExportFormat,
   ZoteroConnectorSettings,
 } from './types';
@@ -144,7 +142,6 @@ export default class ZoteroConnector extends Plugin {
   settings: ZoteroConnectorSettings;
   emitter: Events;
   linkColors: LiteratureLinkColors;
-  fuse: Fuse<CiteKeyExport>;
 
   async onload() {
     setApp(this.app);

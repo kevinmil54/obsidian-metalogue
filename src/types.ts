@@ -31,24 +31,6 @@ export type NotesToOpenAfterImport =
   | 'last-imported-note'
   | 'all-imported-notes';
 
-export interface CalloutDef {
-  type: string;
-  prefix: string;
-}
-
-export enum GroupingOptions {
-  Tag = 'tag',
-  AnnotationDate = 'annotation-date',
-  ExportDate = 'export-date',
-  Color = 'color',
-}
-
-export enum SortingOptions {
-  Color = 'color',
-  Date = 'date',
-  Location = 'location',
-}
-
 export interface ExportFormat {
   name: string;
   outputPathTemplate: string;
@@ -109,8 +91,3 @@ export interface ZoteroConnectorSettings extends PromoteSettings, SynthesisSetti
   whichNotesToOpenAfterImport: NotesToOpenAfterImport;
 }
 
-export interface CiteKeyExport {
-  libraryID: number;
-  citekey: string;
-  title: string;
-}

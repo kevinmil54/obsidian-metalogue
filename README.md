@@ -60,7 +60,6 @@ University of Chicago Press.)
 
 Students' setup instructions: [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md).
 Students upgrading from 1.x: [UPDATING.md](UPDATING.md).
-Overview of what's new and how to use it: [UPDATE-REPORT-2.3.md](UPDATE-REPORT-2.3.md).
 
 Desktop only (macOS, Windows, Linux) — Zotero import talks to the Zotero
 desktop app and runs a PDF helper, which Obsidian mobile can't do.
@@ -91,8 +90,8 @@ use BRAT instead of steps 1–3:
 If you installed it through BRAT and it's now in the directory, open BRAT's
 settings and remove `kevinmil54/obsidian-metalogue` from its list
 of beta plugins, leaving Metalogue installed. Obsidian then updates it
-from the community directory. The plugin ID hasn't changed, so your settings
-carry over.
+from the community directory. The plugin ID is the same in both places, so
+your settings carry over.
 
 ## Keeping figures and tables
 
