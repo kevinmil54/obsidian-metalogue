@@ -268,24 +268,6 @@ export function insertNotesIntoCurrentDoc(
   editor.replaceSelection(Object.values(notes).join('\n\n'));
 }
 
-export async function filesFromNotes(
-  folder: string,
-  notes: Record<string, string>
-) {
-  const keys = Object.keys(notes);
-  const files: TFile[] = [];
-
-  for (const key of keys) {
-    const file = await newFile(folder, key, notes[key]);
-    if (!file) {
-      break;
-    }
-    files.push(file);
-  }
-
-  return files.map((f) => f.path);
-}
-
 export async function newFile(
   folder: string,
   citeKey: string,

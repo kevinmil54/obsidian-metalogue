@@ -5,10 +5,6 @@
  */
 
 export type Comparator<T> = (a: T, b: T) => number;
-export type IsEqual<T> = (e: T, o: T) => boolean;
-
-export const toInt = (n: number): number => ~~n;
-
 /**
  * Heap
  * @type {Class}

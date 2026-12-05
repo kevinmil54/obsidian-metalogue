@@ -2,16 +2,15 @@ import { Notice, htmlToMarkdown, request } from 'obsidian';
 import { moment, type Moment } from '../moment';
 
 import { padNumber } from '../helpers';
-import { CiteKeyExport, DatabaseWithPort } from '../types';
+import { DatabaseWithPort } from '../types';
 import { LoadingModal } from './LoadingModal';
-import { CiteKey, getCiteKeyFromAny, isZoteroRunning } from './cayw';
+import { CiteKey, getCiteKeyFromAny } from './cayw';
 import { defaultHeaders, getPort } from './helpers';
 import { ZQueue } from './queue';
 import type {
   ZoteroAttachmentJSON,
   ZoteroCollectionJSON,
   ZoteroItemJSON,
-  ZoteroLibrary,
   ZoteroSearchHit,
 } from './zoteroTypes';
 import { getApp } from '../appRef';
@@ -181,72 +180,6 @@ export async function getAttachmentsFromCiteKey(
     new Notice(`Error retrieving notes: ${errorMessage(e)}`, 10000);
     return null;
   }
-}
-
-let cachedLibs: ZoteroLibrary[] = null;
-const cachedCiteKeys: Map<string, number> = new Map();
-
-export async function getLibForCiteKey(
-  citeKey: string,
-  database: DatabaseWithPort
-) {
-  if (cachedCiteKeys.has(citeKey)) return cachedCiteKeys.get(citeKey);
-  const qid = Symbol();
-  try {
-    const searchResults = await execSearch(citeKey, database);
-    if (!searchResults || searchResults.length === 0) {
-      return null;
-    }
-
-    const match = searchResults.find(
-      (res: ZoteroSearchHit) => res.citekey === citeKey
-    );
-    if (!match) return null;
-
-    if (cachedLibs) {
-      const lib = cachedLibs.find((p) => p.name === match.library);
-      if (lib) {
-        cachedCiteKeys.set(citeKey, lib.id);
-        return lib.id;
-      }
-
-      return null;
-    }
-
-    await ZQueue.wait(qid);
-    const res = await request({
-      method: 'POST',
-      url: `http://127.0.0.1:${getPort(
-        database.database,
-        database.port
-      )}/better-bibtex/json-rpc`,
-      body: JSON.stringify({
-        jsonrpc: '2.0',
-        method: 'user.groups',
-      }),
-      headers: defaultHeaders,
-    });
-    ZQueue.end(qid);
-
-    const groups = parseRpc(res).result as ZoteroLibrary[] | undefined;
-    if (groups && groups.length > 0) {
-      cachedLibs = groups;
-      const lib = cachedLibs.find((p) => p.name === match.library);
-
-      if (lib) {
-        cachedCiteKeys.set(citeKey, lib.id);
-        return lib.id;
-      }
-
-      return null;
-    }
-  } catch (e) {
-    console.error(e);
-    new Notice(`Error retrieving library id: ${errorMessage(e)}`, 10000);
-    ZQueue.end(qid);
-  }
-
-  return null;
 }
 
 export function getBibFromCiteKey(
@@ -558,41 +491,6 @@ export async function getIssueDateFromCiteKey(
   }
 }
 
-export async function execSearch(term: string, database: DatabaseWithPort) {
-  let res: string;
-  const qid = Symbol();
-  try {
-    await ZQueue.wait(qid);
-    res = await request({
-      method: 'POST',
-      url: `http://127.0.0.1:${getPort(
-        database.database,
-        database.port
-      )}/better-bibtex/json-rpc`,
-      body: JSON.stringify({
-        jsonrpc: '2.0',
-        method: 'item.search',
-        params: [term],
-      }),
-      headers: defaultHeaders,
-    });
-  } catch (e) {
-    console.error(e);
-    new Notice(`Error searching: ${errorMessage(e)}`, 10000);
-    ZQueue.end(qid);
-    return null;
-  }
-
-  ZQueue.end(qid);
-  try {
-    return parseRpc(res).result as ZoteroSearchHit[];
-  } catch (e) {
-    console.error(e);
-    new Notice(`Error searching: ${errorMessage(e)}`, 10000);
-    return null;
-  }
-}
-
 // Items in the user's own library whose title contains `text`. Uses Better
 // BibTeX's structured search: its plain-string search builds a condition
 // Zotero 9 rejects ("Invalid condition 'groupStart'").
@@ -622,121 +520,3 @@ export async function searchByTitle(text: string, database: DatabaseWithPort) {
   }
 }
 
-const translatorId = 'f4b52ab0-f878-4556-85a0-c7aeedd09dfc';
-export async function getCiteKeyExport(
-  database: DatabaseWithPort,
-  groupId: string | number,
-  groupName: string
-) {
-  const qid = Symbol();
-  try {
-    await ZQueue.wait(qid);
-    const res = await request({
-      method: 'GET',
-      url: `http://127.0.0.1:${getPort(
-        database.database,
-        database.port
-      )}/better-bibtex/export/library?/${groupId}/${groupName}.${translatorId}`,
-      headers: defaultHeaders,
-    });
-    ZQueue.end(qid);
-
-    const entries = JSON.parse(res) as Array<Record<string, string>>;
-
-    return Array.isArray(entries)
-      ? entries
-          .map((e) => {
-            const out: { libraryID: number; citekey?: string; title?: string } = {
-              libraryID: Number(groupId),
-            };
-
-            if (e['citation-key']) {
-              out.citekey = e['citation-key'];
-            } else {
-              return null;
-            }
-
-            if (e['title']) {
-              out.title = e['title'];
-            } else {
-              return null;
-            }
-
-            return out as { libraryID: number; citekey: string; title: string };
-          })
-          .filter((k) => !!k)
-      : null;
-  } catch {
-    ZQueue.end(qid);
-    return null;
-  }
-}
-
-export async function getUserGroups(database: DatabaseWithPort) {
-  let res: string;
-  const qid = Symbol();
-  try {
-    await ZQueue.wait(qid);
-    res = await request({
-      method: 'POST',
-      url: `http://127.0.0.1:${getPort(
-        database.database,
-        database.port
-      )}/better-bibtex/json-rpc`,
-      body: JSON.stringify({
-        jsonrpc: '2.0',
-        method: 'user.groups',
-        params: [],
-      }),
-      headers: defaultHeaders,
-    });
-  } catch (e) {
-    console.error(e);
-    ZQueue.end(qid);
-    return null;
-  }
-  ZQueue.end(qid);
-
-  try {
-    return parseRpc(res).result as ZoteroLibrary[];
-  } catch (e) {
-    console.error(e);
-    return null;
-  }
-}
-
-let cachedKeys: CiteKeyExport[] = [];
-let lastCheck = 0;
-
-export async function getAllCiteKeys(
-  database: DatabaseWithPort,
-  force?: boolean
-) {
-  if (!force && cachedKeys.length && Date.now() - lastCheck < 1000 * 60) {
-    return { citekeys: cachedKeys, fromCache: true };
-  }
-
-  if (!(await isZoteroRunning(database, true))) {
-    return { citekeys: cachedKeys, fromCache: true };
-  }
-
-  const allKeys: CiteKeyExport[] = [];
-  const userGroups = await getUserGroups(database);
-
-  if (!userGroups) {
-    return { citekeys: cachedKeys, fromCache: true };
-  }
-
-  for (const group of userGroups) {
-    const keys = await getCiteKeyExport(database, group.id, group.name);
-
-    if (keys) {
-      allKeys.push(...keys);
-    }
-  }
-
-  cachedKeys = allKeys;
-  lastCheck = Date.now();
-
-  return { citekeys: allKeys, fromCache: false };
-}
