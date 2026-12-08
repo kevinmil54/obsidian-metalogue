@@ -310,8 +310,8 @@ Once setup is done, this is the whole routine per paper.
 5. **Type and highlight in whatever rhythm suits you.** Highlight passages
    worth keeping in Zotero, and add a comment to a highlight when you have
    a reaction (click the highlight, then type in its comment box). At the
-   same time, type your own notes into the literature note — "Summary (in my
-   own words)," "Key ideas," questions as they occur to you.
+   same time, type your own notes into the literature note: "Jottings" for
+   ideas and reactions, "Questions this raises" as questions occur to you.
    Highlight in **Zotero's** reader, not Preview or Adobe — Zotero's reader
    is what records the real (printed) page number for each highlight.
    - **Keeping a figure or table:** use the **select-area** tool in Zotero's

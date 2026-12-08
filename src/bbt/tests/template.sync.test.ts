@@ -63,7 +63,7 @@ describe('Metalogue template: type-while-highlighting workflow', () => {
 
     // Student types notes while reading, and trims the imported quote.
     note = note
-      .replace('## Key ideas/findings/arguments', '## Key ideas/findings/arguments\n- MY TYPED IDEA')
+      .replace('## Jottings\n', '## Jottings\n- MY TYPED IDEA\n')
       .replace('"Reading is thinking"', '"Reading = thinking"');
 
     note = await sync([h1, h2, sticky], note);
@@ -83,8 +83,8 @@ describe('Metalogue template: type-while-highlighting workflow', () => {
     let note = await render([h1, h2], '');
     const line = '> "Evidence here" (p. 7) ^nb-BBBB2222';
     note = note.replace(`\n\n${line}`, '').replace(
-      '## Key ideas/findings/arguments',
-      `## Key ideas/findings/arguments\n${line}`
+      '## Jottings\n',
+      `## Jottings\n${line}\n`
     );
     const after = await sync([h1, h2], note);
     expect(after.match(/\^nb-BBBB2222/g)).toHaveLength(1);
