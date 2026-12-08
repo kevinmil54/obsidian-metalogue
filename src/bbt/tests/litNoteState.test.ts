@@ -137,12 +137,12 @@ describe('literatureNoteState', () => {
     const note = await generate(CURRENT);
     const cases = [
       note.replace(
-        '## Key ideas/findings/arguments',
-        '## Key ideas/findings/arguments\n- teachers value explanation'
+        '## Jottings\n',
+        '## Jottings\n- teachers value explanation\n'
       ),
       note.replace(
-        '## Open questions this raises\n\n- ',
-        '## Open questions this raises\n\n- why would that be?'
+        '## Questions this raises\n*Open questions about the source, and questions you would want to discuss in class.*\n\n- ',
+        '## Questions this raises\n*Open questions about the source, and questions you would want to discuss in class.*\n\n- why would that be?'
       ),
       note.replace('> "..." (p. )', '> "a quote I typed myself" (p. 270)'),
       note.replace(
@@ -158,8 +158,8 @@ describe('literatureNoteState', () => {
     const note = (
       await generate(CURRENT, [{ id: 'AAAA1111', annotatedText: 'x', page: 1 }])
     ).replace(
-      '## Key ideas/findings/arguments',
-      '## Key ideas/findings/arguments\n- mine'
+      '## Jottings\n',
+      '## Jottings\n- mine\n'
     );
     expect(literatureNoteState(note, BP)).toBe('worked');
   });
