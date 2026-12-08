@@ -37,6 +37,16 @@ the whole loop:
 
 ## Why "Metalogue"?
 
+This approach is inspired by two precedents. When John Steinbeck was writing
+*East of Eden*, he wrote it in a large notebook that his editor, Pascal
+Covici, had given him. Each working day began with a letter to Covici on the
+left-hand page, with his thoughts about the work he was doing, and then he
+wrote the novel itself on the right-hand page. When the manuscript was
+finished, he carved a wooden box for it and gave it to Covici. The letters
+were published after his death as *Journal of a Novel: The East of Eden
+Letters*. In honor of Steinbeck's novel, the fictional student in the sample
+vault is named Samuel Hamilton.
+
 The name comes from the anthropologist and systems thinker Gregory Bateson
 (1904–1980). His 1972 book *Steps to an Ecology of Mind* opens with a series
 of "metalogues." These are short conversations between a father and his
@@ -45,16 +55,20 @@ outlines. What made them metalogues, not just dialogues, is that each
 conversation acts out the problem it discusses. In Bateson's words, "the
 structure of the conversation as a whole is also relevant" to its subject.
 
-Metalogue borrows that idea for reading and writing. Each literature note is
-one side of a conversation with a reading: the author's words, with page
-numbers, next to your responses. Permanent and synthesis notes carry that
-conversation across readings. Each writing project also keeps a metalogue: a
-running dialogue, with your instructor or an imagined reader, about the writing
-as you do it. Because it is itself writing about writing, the conversation
-takes part in the problem it discusses, as Bateson's metalogues did.
+The Metalogue plugin borrows these ideas as a way of making the process of
+thinking for writing more apparent to both writers and their teachers or
+editors. Each literature note is one side of a conversation with a reading:
+the author's words, with page numbers, next to your responses. Permanent and
+synthesis notes carry that conversation across readings. Each writing project
+also keeps a metalogue: a running dialogue, with your instructor or an
+imagined reader, about the writing as you do it. Because it is itself writing
+about writing, the conversation takes part in the problem it discusses, as
+Bateson's metalogues did.
 
 Bateson, G. (1972). *Steps to an ecology of mind*. Chandler. (Reissued 2000,
 University of Chicago Press.)
+
+Steinbeck, J. (1969). *Journal of a novel: The East of Eden letters*. Viking Press.
 
 ## Guides
 
