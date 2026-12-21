@@ -880,3 +880,9 @@ export function fillAuthorSection(
     'false'
   );
 }
+
+// Whether the callout's "I've checked" box is ticked; null with no callout.
+export function authorCheckedBox(text: string): boolean | null {
+  const m = /^>[ \t]*- \[(.)\] I've checked the author information/m.exec(text);
+  return m ? m[1] !== ' ' : null;
+}

@@ -443,7 +443,7 @@ Confidence is rated from how many independent records identify the person:
 
 The rating is also written to the note's `author-confidence` property, with
 `author-checked: false`, so a Bases or Dataview table can list the notes
-still to check. Databases make mistakes, especially with common names, so
+still to check. Ticking or unticking the box updates `author-checked`. Databases make mistakes, especially with common names, so
 the box asks the student to look.
 
 Author notes go in `Authors/` (or the template's `author-notes` folder), one

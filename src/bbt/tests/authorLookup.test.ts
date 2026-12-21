@@ -4,6 +4,7 @@ import path from 'path';
 
 import {
   FetchJson,
+  authorCheckedBox,
   emptyAuthorSection,
   fillAuthorSection,
   itemInfo,
@@ -372,5 +373,21 @@ describe('notes', () => {
     expect(
       updateAuthorNote(updated.replace('Psychology', 'Kept'), r, '', TODAY)
     ).toContain('Kept');
+  });
+});
+
+describe('the check box', () => {
+  test('ticked, unticked, absent', () => {
+    expect(
+      authorCheckedBox(
+        "> - [x] I've checked the author information in this note"
+      )
+    ).toBe(true);
+    expect(
+      authorCheckedBox(
+        "> - [ ] I've checked the author information in this note"
+      )
+    ).toBe(false);
+    expect(authorCheckedBox('- [x] Read in full')).toBeNull();
   });
 });
