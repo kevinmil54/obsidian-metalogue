@@ -2,14 +2,20 @@
 //
 // When a paper is imported, the lead author is looked up in free scholarly
 // databases: OpenAlex (the paper and its authors), ORCID (the person's own
-// record) and Wikidata (matched by ORCID or OpenAlex ID, never by name). What
+// record) and Wikidata (matched by ORCID or OpenAlex ID, never by name).
+// Two fallbacks fill gaps: Semantic Scholar, for papers OpenAlex doesn't have
+// and as a second record of the person, and Crossref (the publisher's record
+// of the paper) for an ORCID iD OpenAlex lacks. Each author note also gets a
+// link that searches Google Scholar for the name; Scholar itself is never
+// contacted. Nothing here uses AI, and no account or key is needed. What
 // they say fills the note's "## Author information" section, a short author
 // note in the authors folder, and an "Author info: sources and confidence"
 // callout with a confidence rating the student is asked to check.
 //
 // Confidence is rated from how many independent records identify the person:
-//   High   — OpenAlex matched the paper, and ORCID or Wikidata agrees
-//   Medium — only OpenAlex matched the paper and its author
+//   High   — OpenAlex (or Semantic Scholar) matched the paper, and another
+//            record (ORCID, Wikidata or Semantic Scholar) agrees
+//   Medium — only one database matched the paper and its author
 //   Low    — no database matched, or two of them disagree on the name
 //
 // This file has no Obsidian imports; the network and vault work is in
@@ -44,6 +50,25 @@ export interface LeadAuthor {
   orcid: string; // 0000-0000-0000-0000
   institutions: string[]; // on this paper
   foundBy: 'DOI' | 'title' | '';
+  // Which database matched the paper: OpenAlex, or Semantic Scholar when
+  // OpenAlex has no record of it.
+  matchedIn?: 'OpenAlex' | 'Semantic Scholar';
+  s2Id?: string;
+}
+
+export interface S2Author {
+  id: string;
+  name: string;
+  url: string;
+  affiliations: string[];
+  orcid: string;
+}
+
+export interface CrossrefAuthor {
+  name: string;
+  orcid: string;
+  affiliations: string[];
+  record?: string; // the Crossref record's URL
 }
 
 export interface OrcidFacts {
@@ -81,6 +106,8 @@ export interface AuthorFacts {
     topic: string;
   };
   orcid?: OrcidFacts;
+  s2?: S2Author;
+  crossref?: CrossrefAuthor;
   wikidata?: WikidataFacts;
   photo?: PhotoFacts;
   errors: string[];
@@ -528,6 +555,90 @@ export interface LookupResult {
 
 // Every lookup that fails is noted in facts.errors and skipped; the result
 // always has at least the names from Zotero.
+// ------------------------------------------------------------------ fallbacks
+
+const S2 = 'https://api.semanticscholar.org/graph/v1/';
+const S2_AUTHOR_FIELDS = 'authorId,name,url,affiliations,externalIds';
+
+function s2Author(a: any): S2Author {
+  return {
+    id: clean(a?.authorId),
+    name: clean(a?.name),
+    url:
+      clean(a?.url) ||
+      (a?.authorId
+        ? `https://www.semanticscholar.org/author/${a.authorId}`
+        : ''),
+    affiliations: (a?.affiliations || []).map(clean).filter(Boolean),
+    orcid: tail(a?.externalIds?.ORCID),
+  };
+}
+
+// The paper's authors in Semantic Scholar, by DOI.
+export async function s2PaperAuthors(
+  doi: string,
+  fetchJson: FetchJson
+): Promise<S2Author[] | null> {
+  if (!doi) return null;
+  const fields = S2_AUTHOR_FIELDS.split(',')
+    .map((f) => 'authors.' + f)
+    .join(',');
+  const paper = await fetchJson(
+    `${S2}paper/DOI:${encodeURIComponent(doi)}?fields=title,${fields}`
+  );
+  if (!paper) return null;
+  return (paper.authors || []).map(s2Author).filter((a: S2Author) => a.name);
+}
+
+// The paper's authors as the publisher registered them with Crossref.
+export async function crossrefAuthors(
+  doi: string,
+  fetchJson: FetchJson
+): Promise<CrossrefAuthor[] | null> {
+  if (!doi) return null;
+  const res = await fetchJson(
+    'https://api.crossref.org/works/' + encodeURIComponent(doi)
+  );
+  if (!res) return null;
+  return (res.message?.author || []).map((a: any) => ({
+    name:
+      clean(a?.name) ||
+      [clean(a?.given), clean(a?.family)].filter(Boolean).join(' '),
+    orcid: tail(a?.ORCID),
+    affiliations: (a?.affiliation || [])
+      .map((x: any) => clean(x?.name))
+      .filter(Boolean),
+  }));
+}
+
+// The entry for the lead author in another database's author list: the one
+// with the same surname, if there is exactly one.
+export function sameAuthor<T extends { name: string }>(
+  list: T[],
+  name: string
+): T | undefined {
+  const hits = list.filter((a) => a.name && surname(a.name) === surname(name));
+  return hits.length === 1 ? hits[0] : undefined;
+}
+
+export function scholarSearchUrl(name: string): string {
+  return (
+    'https://scholar.google.com/citations?view_op=search_authors&mauthors=' +
+    encodeURIComponent(name).replace(/\(/g, '%28').replace(/\)/g, '%29')
+  );
+}
+
+// ------------------------------------------------------------------ lookup
+
+export interface LookupResult {
+  info: ItemInfo;
+  lead: LeadAuthor;
+  others: string[];
+  facts: AuthorFacts;
+}
+
+// Every lookup that fails is noted in facts.errors and skipped; the result
+// always has at least the names from Zotero.
 export async function lookUpAuthor(
   item: Record<string, any>,
   fetchJson: FetchJson,
@@ -543,7 +654,39 @@ export async function lookUpAuthor(
     facts.errors.push('OpenAlex could not be reached');
   }
   const lead = pickLead(info, work, foundBy);
-  const others = otherAuthors(info, work, lead);
+  let others = otherAuthors(info, work, lead);
+  if (work) lead.matchedIn = 'OpenAlex';
+
+  // Fallback 1: a paper OpenAlex doesn't have may be in Semantic Scholar.
+  let s2List: S2Author[] | null | undefined;
+  const s2 = async () => {
+    if (s2List === undefined) {
+      try {
+        s2List = await s2PaperAuthors(info.doi, fetchJson);
+      } catch {
+        s2List = null;
+        facts.errors.push('Semantic Scholar could not be reached');
+      }
+    }
+    return s2List || [];
+  };
+  if (!work && info.doi) {
+    const list = await s2();
+    if (list.length) {
+      const first = list[0];
+      const n = list.length;
+      lead.name = first.name;
+      lead.rule =
+        n > 1 ? `first author per Semantic Scholar; 1 of ${n}` : 'only author';
+      lead.foundBy = 'DOI';
+      lead.matchedIn = 'Semantic Scholar';
+      lead.s2Id = first.id;
+      lead.orcid = first.orcid;
+      lead.institutions = first.affiliations;
+      facts.s2 = first;
+      others = list.slice(1).map((a) => a.name);
+    }
+  }
 
   if (lead.openalexId) {
     try {
@@ -556,6 +699,25 @@ export async function lookUpAuthor(
       facts.errors.push('the OpenAlex author record could not be read');
     }
   }
+
+  // Fallback 2: the publisher's Crossref record may carry the ORCID iD.
+  if (!lead.orcid && info.doi && lead.name) {
+    try {
+      const list = await crossrefAuthors(info.doi, fetchJson);
+      const hit = list && sameAuthor(list, lead.name);
+      if (hit) {
+        facts.crossref = {
+          ...hit,
+          record:
+            'https://api.crossref.org/works/' + encodeURIComponent(info.doi),
+        };
+        if (hit.orcid) lead.orcid = hit.orcid;
+      }
+    } catch {
+      facts.errors.push('Crossref could not be reached');
+    }
+  }
+
   if (lead.orcid) {
     try {
       facts.orcid = await orcidRecord(lead.orcid, fetchJson);
@@ -579,6 +741,21 @@ export async function lookUpAuthor(
       facts.errors.push('Wikidata could not be reached');
     }
   }
+
+  // Fallback 3: with nothing else to confirm the person, Semantic Scholar's
+  // record of the same paper can.
+  if (
+    lead.matchedIn === 'OpenAlex' &&
+    info.doi &&
+    !facts.wikidata &&
+    !(facts.orcid?.name && rate(lead, facts).level === 'high')
+  ) {
+    const hit = sameAuthor(await s2(), lead.name);
+    if (hit) {
+      facts.s2 = hit;
+      lead.s2Id = hit.id;
+    }
+  }
   return { info, lead, others, facts };
 }
 
@@ -587,42 +764,45 @@ export async function lookUpAuthor(
 export function rate(lead: LeadAuthor, facts: AuthorFacts): Rating {
   if (!lead.name)
     return { level: 'low', why: 'Zotero lists no authors for this item.' };
-  if (!lead.openalexId) {
+  if (!lead.matchedIn) {
     const why = facts.errors.length
       ? `The lookup failed (${facts.errors[0]}), so only the name from Zotero is shown.`
-      : 'OpenAlex has no match for this paper, so only the name from Zotero is shown.';
+      : 'No database has a match for this paper, so only the name from Zotero is shown.';
     return { level: 'low', why };
   }
-  // ORCID is reached through the ID OpenAlex gives, so its name is a check
-  // that the ID is right: the surname has to match (first names may be
+  const db = lead.matchedIn;
+  // ORCID is reached through an ID another database gives, so its name is a
+  // check that the ID is right: the surname has to match (first names may be
   // nicknames, as with Peggy and Margaret).
-  const oaName = facts.openalex?.name || lead.name;
+  const dbName = facts.openalex?.name || lead.name;
   if (
     facts.orcid?.name &&
-    !facts.orcid.names.some((n) => surname(n) === surname(oaName))
+    !facts.orcid.names.some((n) => surname(n) === surname(dbName))
   ) {
     return {
       level: 'low',
-      why: `OpenAlex and ORCID disagree on the name (${oaName} / ${facts.orcid.name}); this may be the wrong person.`,
+      why: `${db} and ORCID disagree on the name (${dbName} / ${facts.orcid.name}); this may be the wrong person.`,
     };
   }
   const agree: string[] = [];
   if (facts.orcid?.name) agree.push('ORCID');
   if (facts.wikidata)
     agree.push(`Wikidata (matched by ${facts.wikidata.matchedBy})`);
+  if (facts.s2 && db !== 'Semantic Scholar') agree.push('Semantic Scholar');
   const how =
     lead.foundBy === 'title' ? 'its title, year and first author' : 'its DOI';
+  const via = facts.crossref?.orcid ? ' (ORCID iD from Crossref)' : '';
   if (agree.length) {
     return {
       level: 'high',
-      why: `OpenAlex found the paper by ${how}, and ${agree.join(
-        ' and '
-      )} agree${agree.length === 1 ? 's' : ''} on the person.`,
+      why: `${db} found the paper by ${how}, and ${agree.join(' and ')} agree${
+        agree.length === 1 ? 's' : ''
+      } on the person${via}.`,
     };
   }
   return {
     level: 'medium',
-    why: `OpenAlex found the paper by ${how}; no second database confirms the person.`,
+    why: `${db} found the paper by ${how}; no second database confirms the person.`,
   };
 }
 
@@ -637,6 +817,8 @@ export function sourceLinks(lead: LeadAuthor, facts: AuthorFacts): string[] {
     out.push(`[Wikidata](https://www.wikidata.org/wiki/${facts.wikidata.qid})`);
   if (facts.wikidata?.wikipedia)
     out.push(`[Wikipedia](${facts.wikidata.wikipedia})`);
+  if (facts.s2?.url) out.push(`[Semantic Scholar](${facts.s2.url})`);
+  if (facts.crossref?.record) out.push(`[Crossref](${facts.crossref.record})`);
   return out;
 }
 
@@ -679,6 +861,16 @@ export function literatureSection(
   return lines.join('\n');
 }
 
+// The person's current affiliation, and which database says so.
+export function latestAffiliation(facts: AuthorFacts): [string, string] {
+  if (facts.orcid?.employer) return [facts.orcid.employer, 'ORCID'];
+  if (facts.openalex?.latestAffiliation)
+    return [facts.openalex.latestAffiliation, 'OpenAlex'];
+  if (facts.s2?.affiliations.length)
+    return [facts.s2.affiliations.join('; '), 'Semantic Scholar'];
+  return ['', ''];
+}
+
 export function ownedBlock(
   r: LookupResult,
   photoPath: string,
@@ -699,9 +891,8 @@ export function ownedBlock(
   if (wd?.about) lines.push(`- **About (Wikidata):** ${wd.about}`);
   if (wd?.died) lines.push(`- **Born–died:** ${wd.born || '?'} – ${wd.died}`);
   else if (wd?.born) lines.push(`- **Born:** ${wd.born}`);
-  const aff = facts.orcid?.employer || facts.openalex?.latestAffiliation;
+  const [aff, from] = latestAffiliation(facts);
   if (aff) {
-    const from = facts.orcid?.employer ? 'ORCID' : 'OpenAlex';
     lines.push(
       `- **Latest affiliation:** ${aff} *(${from}, ${today}; people move, so confirm on their page)*`
     );
@@ -718,6 +909,9 @@ export function ownedBlock(
     links.push(`[OpenAlex profile](https://openalex.org/${lead.openalexId})`);
   if (wd?.wikipedia) links.push(`[Wikipedia](${wd.wikipedia})`);
   if (wd) links.push(`[Wikidata](https://www.wikidata.org/wiki/${wd.qid})`);
+  if (facts.s2?.url) links.push(`[Semantic Scholar](${facts.s2.url})`);
+  if (lead.name)
+    links.push(`[Google Scholar search](${scholarSearchUrl(lead.name)})`);
   if (links.length) lines.push('- **Links:** ' + links.join(' · '));
   if (lines.length === 1) lines.push(NO_DETAILS);
   lines.push(OWNED_END);
@@ -745,7 +939,7 @@ export function newAuthorNote(
   const props = [`type: author`, `name: ${yamlString(r.lead.name)}`];
   for (const [k, v] of Object.entries(authorIds(r)))
     if (v) props.push(`${k}: ${v}`);
-  const aff = r.facts.orcid?.employer || r.facts.openalex?.latestAffiliation;
+  const [aff] = latestAffiliation(r.facts);
   if (aff)
     props.push(
       `affiliation: ${yamlString(aff)}`,

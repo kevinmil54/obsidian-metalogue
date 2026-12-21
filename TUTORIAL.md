@@ -21,7 +21,7 @@ The plugin automates the mechanical steps between these. It does not do the thin
 ## 2. What it connects to
 
 - **Zotero 7** with the **Better BibTeX** plugin, and Zotero's "Allow other applications to communicate with Zotero" setting on. The plugin asks Better BibTeX for citations and items over `http://127.0.0.1:23119`. Nothing leaves your computer for this.
-- **OpenAlex, ORCID and Wikidata**, free scholarly databases, for the author lookup on new notes (section 3). No account or key. It can be turned off in settings.
+- **OpenAlex, ORCID and Wikidata**, with **Semantic Scholar** and **Crossref** as fallbacks: free scholarly databases, for the author lookup on new notes (section 3). No account, key or AI. Google Scholar is only linked, never contacted. It can be turned off in settings.
 - **pdfannots2json**, a small program that reads highlights out of a PDF. Metalogue downloads it once (Settings → Metalogue → PDF Utility), checks it against a built-in SHA-256 checksum, and stores it in the plugin's own folder. It's optional. Highlights made in Zotero's own reader don't need it; reading annotations out of PDF files does.
 - **Desktop only.** Mobile Obsidian can't talk to Zotero or run the helper.
 
@@ -30,7 +30,7 @@ The plugin automates the mechanical steps between these. It does not do the thin
 1. In Obsidian, open the command palette and run the command named after your import format (by default **Literature Note**). It opens a Zotero picker where you choose the items. **Insert notes into current document** does the same but inserts into the open note.
 2. The plugin asks Better BibTeX for the item's data and renders it through a **Nunjucks template** (`Templates/Literature Note Template - Zotero Import.md`).
 3. The result is a note with title, authors, citekey, an APA reference and an "Open PDF · Open in Zotero" line.
-4. Before the note is created, the plugin looks up the lead author in OpenAlex, ORCID and Wikidata and fills **Author information**: the lead author linked to a note in `Authors/`, their affiliation, and a folded "Author info: sources and confidence" callout rated High, Medium or Low, with a box for the student to tick once they've checked it. The README's "Author lookup" section has the details.
+4. Before the note is created, the plugin looks up the lead author in OpenAlex, ORCID and Wikidata (falling back to Semantic Scholar and Crossref) and fills **Author information**: the lead author linked to a note in `Authors/`, their affiliation, and a folded "Author info: sources and confidence" callout rated High, Medium or Low, with a box for the student to tick once they've checked it. The README's "Author lookup" section has the details.
 
 Under the hood, the *Import Format* in settings decides the template, the output path (for example `Literature notes/{{title}}.md`), and the image settings. Import formats were copied from the Zotero Integration plugin the first time you ran 2.x.
 

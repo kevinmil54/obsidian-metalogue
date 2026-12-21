@@ -13,6 +13,7 @@ import {
   namesAgree,
   newAuthorNote,
   rate,
+  scholarSearchUrl,
   updateAuthorNote,
   wikidataDate,
 } from '../../authorLookupCore';
@@ -389,5 +390,108 @@ describe('the check box', () => {
       )
     ).toBe(false);
     expect(authorCheckedBox('- [x] Read in full')).toBeNull();
+  });
+});
+
+describe('fallback sources', () => {
+  const S2_PAPER = {
+    title: ITEM.title,
+    authors: [
+      {
+        authorId: '2264',
+        name: 'M. Kern',
+        url: 'https://www.semanticscholar.org/author/2264',
+        affiliations: [] as string[],
+        externalIds: { ORCID: '0000-0003-4300-5329' },
+      },
+      { authorId: '99', name: 'L. Waters', affiliations: [] as string[] },
+    ],
+  };
+
+  test('Semantic Scholar stands in when OpenAlex has no record', async () => {
+    const r = await lookUpAuthor(
+      ITEM,
+      fakeFetch({
+        'api.semanticscholar.org/graph/v1/paper/DOI:10.1080': S2_PAPER,
+        'pub.orcid.org': ORCID('Margaret L.', 'Kern'),
+      }),
+      { photos: false }
+    );
+    expect(r.lead.matchedIn).toBe('Semantic Scholar');
+    expect(r.lead.name).toBe('M. Kern');
+    expect(r.lead.rule).toBe('first author per Semantic Scholar; 1 of 2');
+    expect(r.others).toEqual(['L. Waters']);
+    const rating = rate(r.lead, r.facts);
+    expect(rating.level).toBe('high');
+    expect(rating.why).toMatch(
+      /^Semantic Scholar found the paper by its DOI, and ORCID agrees/
+    );
+  });
+
+  test('Crossref supplies an ORCID iD OpenAlex lacks', async () => {
+    const noOrcid = JSON.parse(JSON.stringify(WORK));
+    delete noOrcid.authorships[0].author.orcid;
+    const f = fakeFetch({
+      'works/https://doi.org/10.1080': noOrcid,
+      'authors/A111': AUTHOR,
+      'api.crossref.org/works/': {
+        message: {
+          author: [
+            {
+              given: 'Margaret L.',
+              family: 'Kern',
+              ORCID: 'http://orcid.org/0000-0003-4300-5329',
+            },
+            { given: 'Lea E.', family: 'Waters' },
+          ],
+        },
+      },
+      'pub.orcid.org': ORCID('Margaret L.', 'Kern'),
+    });
+    const r = await lookUpAuthor(ITEM, f, { photos: false });
+    expect(r.lead.orcid).toBe('0000-0003-4300-5329');
+    const rating = rate(r.lead, r.facts);
+    expect(rating.level).toBe('high');
+    expect(rating.why).toMatch(/ORCID iD from Crossref/);
+    // Semantic Scholar isn't asked once ORCID confirms the person
+    expect(f.calls.some((u) => u.includes('semanticscholar'))).toBe(false);
+  });
+
+  test('Semantic Scholar confirms the person when nothing else does', async () => {
+    const r = await lookUpAuthor(
+      ITEM,
+      fakeFetch({
+        'works/https://doi.org/10.1080': {
+          ...WORK,
+          authorships: WORK.authorships.map((a: any) => ({
+            ...a,
+            author: { ...a.author, orcid: undefined },
+          })),
+        },
+        'authors/A111': AUTHOR,
+        'api.semanticscholar.org': {
+          ...S2_PAPER,
+          authors: S2_PAPER.authors.map((a) => ({ ...a, externalIds: {} })),
+        },
+      }),
+      { photos: false }
+    );
+    expect(r.facts.s2?.id).toBe('2264');
+    expect(rate(r.lead, r.facts)).toMatchObject({ level: 'high' });
+    expect(
+      r.facts.s2 && newAuthorNote(r, rate(r.lead, r.facts), '', TODAY)
+    ).toContain(
+      '[Semantic Scholar](https://www.semanticscholar.org/author/2264)'
+    );
+  });
+
+  test('a Google Scholar search link, never a lookup', async () => {
+    const f = fakeFetch({});
+    const r = await lookUpAuthor(ITEM, f, { photos: false });
+    expect(f.calls.some((u) => u.includes('scholar.google'))).toBe(false);
+    expect(newAuthorNote(r, rate(r.lead, r.facts), '', TODAY)).toContain(
+      '[Google Scholar search](https://scholar.google.com/citations?view_op=search_authors&mauthors=Margaret%20L.%20Kern)'
+    );
+    expect(scholarSearchUrl('Hao-Ping (Hank) Lee')).not.toMatch(/[()]/);
   });
 });
