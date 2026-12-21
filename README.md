@@ -8,7 +8,8 @@ the whole loop:
 - **Import a paper from Zotero** into a structured literature note (title,
   authors, citekey, APA reference).
 - **Look up who wrote it.** A new note's Author information section is
-  filled from free scholarly databases (OpenAlex, ORCID, Wikidata): the lead
+  filled from free scholarly databases (OpenAlex, ORCID, Wikidata, with
+  Semantic Scholar and Crossref as fallbacks): the lead
   author, their affiliation and links, a note for the author, and a
   confidence rating with a box to tick once you've checked it. No account
   or AI is needed.
@@ -141,8 +142,11 @@ does a few things beyond reading and writing notes in your vault.
   one, its title and year) to [OpenAlex](https://openalex.org), and the
   author's ORCID or OpenAlex ID to [ORCID](https://orcid.org) and
   [Wikidata](https://www.wikidata.org); with photos on, it downloads the
-  author's photo from Wikimedia Commons. No account or key is used, and
-  nothing from your notes is sent. Turn it off under Settings → Metalogue →
+  author's photo from Wikimedia Commons. As fallbacks, it sends the DOI to
+  [Semantic Scholar](https://www.semanticscholar.org) and
+  [Crossref](https://www.crossref.org). It never contacts Google Scholar,
+  and no AI service is used. No account or key is used, and nothing from
+  your notes is sent. Turn it off under Settings → Metalogue →
   "Look up author information for new notes", or with
   `{#- author-info: none -#}` in the template.
 
@@ -408,7 +412,8 @@ Keep the dashes inside `{#-` and `-#}`; they stop the comments from leaving blan
 When a paper is imported into a **new** note whose template has an empty
 `## Author information` section, Metalogue looks up the lead author before
 it creates the note. It uses only free databases that need no account, and
-no AI:
+**no AI at any point**: every line comes from a database record, copied as
+it is.
 
 1. **OpenAlex** finds the paper by its DOI. Without a DOI it searches by
    title, and accepts a match only when the title is the same, the year is
@@ -420,6 +425,16 @@ no AI:
 3. **Wikidata** is matched by ORCID iD or OpenAlex ID, never by name alone,
    for a one-line description, dates, Wikipedia page and (with
    `author-info: photos`) a photo.
+4. **Fallbacks.** If OpenAlex has no record of the paper, **Semantic
+   Scholar** is asked for it by DOI, and its first author becomes the lead
+   author. If no ORCID iD has turned up, the publisher's **Crossref** record
+   of the paper is checked for one (only for an author with the same
+   surname). If nothing else has confirmed the person, Semantic Scholar's
+   record of the same paper can.
+5. **Google Scholar** has no public API and asks that automated tools
+   respect its robots.txt, so Metalogue never contacts it. Each author note
+   instead gets a "Google Scholar search" link that opens Scholar's author
+   search for the name, so the student can find the profile themselves.
 
 The section gets the lead author (linked to their author note), the other
 authors, the affiliation on the paper, an embed of the author note's
@@ -437,9 +452,9 @@ Confidence is rated from how many independent records identify the person:
 
 | Rating | When |
 |---|---|
-| High | OpenAlex matched the paper, and ORCID or Wikidata agrees on the person |
-| Medium | Only OpenAlex matched the paper and its author |
-| Low | No database matched (only the name from Zotero is shown), the lookup failed, or ORCID's surname differs from OpenAlex's |
+| High | OpenAlex (or, failing that, Semantic Scholar) matched the paper, and another record (ORCID, Wikidata or Semantic Scholar) agrees on the person |
+| Medium | Only one database matched the paper and its author |
+| Low | No database matched (only the name from Zotero is shown), the lookup failed, or ORCID's surname differs from the database's |
 
 The rating is also written to the note's `author-confidence` property, with
 `author-checked: false`, so a Bases or Dataview table can list the notes

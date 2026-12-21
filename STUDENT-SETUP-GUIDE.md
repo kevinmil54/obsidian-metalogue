@@ -331,7 +331,8 @@ Once setup is done, this is the whole routine per paper.
    select it. Obsidian creates the note, pre-filled with title, authors,
    year, an **Open PDF** link, the Zotero link, and the full APA reference.
    Under **Author information** it also adds the lead author, looked up in
-   free scholarly databases, with a confidence rating. Databases can mix up
+   free scholarly databases (no AI is involved), with a confidence rating
+   and a link to search Google Scholar for them. Databases can mix up
    people with similar names, so open the folded "Author info" box, follow a
    link or two, and tick **I've checked the author information** once it
    looks right.
