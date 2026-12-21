@@ -5,9 +5,7 @@ Metalogue is the new name of the plugin previously called **Writer's Cabin**
 name; your settings carry over automatically.
 
 1. Settings → Community plugins → Browse, search for **Metalogue**, and
-   install it. (Or, with BRAT: Command Palette → **BRAT: Add a beta plugin
-   for testing**, paste `kevinmil54/obsidian-metalogue`, and choose version
-   **4.0.0** or higher.)
+   install it.
 2. Enable **Metalogue** in Settings → Community plugins. It imports your
    old settings on first start.
 3. Turn off and uninstall **Writers Cabin** (or **Second Reader**) in
@@ -46,25 +44,14 @@ where noted.
 
 ---
 
-## Step 1. Update the plugin
+## Step 1. Install Metalogue
 
-1. In Obsidian, open the Command Palette: **Cmd+P** (Mac) or **Ctrl+P**
-   (Windows).
-2. Type **BRAT: Add a beta plugin for testing** and press Enter.
-3. Paste this and press Enter (or click "Add plugin"):
-
-   ```
-   kevinmil54/obsidian-metalogue
-   ```
-
-4. When it asks for a version, choose the **highest number in the list**
-   (**2.3.0** or higher) — not "Latest version."
-5. Wait for the message saying the plugin was installed or updated.
-
-> **Why not just "Check for updates"?** For some students, BRAT isn't
-> tracking Metalogue (it depends on how it was first installed), so a
-> plain update check silently skips it. Adding it again as above always
-> works, and it keeps all your settings.
+1. In Obsidian, open Settings → **Community plugins** → **Browse**.
+2. Search for **Metalogue**, click **Install**, then **Enable**.
+3. If you installed the old plugin through BRAT, open BRAT's settings and
+   remove `kevinmil54/obsidian-metalogue` (or `kevinmil54/second-reader`)
+   from its list of beta plugins. Metalogue then updates from the community
+   directory like any other plugin.
 
 ## Step 2. Quit and reopen Obsidian
 
@@ -102,18 +89,20 @@ Then open Obsidian again. Two things happen within a few seconds:
    appears. (You'll also be asked the first time you try
    to sync highlights.)
 
-## Step 3. Turn off Zotero Integration
+## Step 3. Turn off the old plugins
 
-Metalogue now includes everything Zotero Integration did. Leaving both
-on gives you two copies of every command.
+Metalogue now includes everything Zotero Integration and "Second Reader:
+Promote Candidates" did. Leaving them on gives you two copies of every
+command.
 
 1. Settings (the gear icon, bottom-left) → **Community plugins**.
 2. Find **Zotero Integration** and switch it **off**.
-3. While you're there, check that **Metalogue** is switched **on** and
-   shows version **2.3.0** or higher. (Its name is now just "Metalogue"
-   — "Promote Candidates" is gone from the name.)
+3. Find **Second Reader: Promote Candidates**, switch it **off**, and
+   uninstall it.
+4. While you're there, check that **Metalogue** is switched **on** and
+   shows version **4.0.0** or higher.
 
-Until you turn Zotero Integration off, Metalogue shows a reminder each
+Until you turn the old plugins off, Metalogue shows a reminder each
 time Obsidian starts.
 
 ## Step 4. Learn where the sync button is
@@ -124,8 +113,8 @@ it and it says **"Sync Zotero highlights into this note."** That's the
 button you'll click to bring your Zotero highlights in.
 
 (The same button is also in the ribbon — the strip of icons along the
-far-left edge of Obsidian — and in the Command Palette as **"Second
-Reader: Sync highlights into current note."**)
+far-left edge of Obsidian — and in the Command Palette as **"Metalogue:
+Sync highlights into current note."**)
 
 ## Step 5. Try it on a paper you've already started
 
@@ -176,10 +165,10 @@ reading routine.
 
 | What you see | What to do |
 |---|---|
-| Metalogue still shows version 1.x | Repeat Step 1 and make sure you pick the highest version number, then Step 2. |
-| Your import command isn't in the Command Palette | Type **Metalogue** in the Command Palette to see its commands. If none are named after your import format, your format didn't carry over: set it up again with step 4f in [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md). |
-| Every Zotero command appears twice | Zotero Integration is still on — Step 3. |
-| No highlighter icon at the top-right of the note | That icon only appears in literature notes made by the import command (they have a `citekey:` line at the top). Also check Metalogue is version 2.3.0 or higher. |
+| You don't see Metalogue in Settings → Community plugins | Repeat Step 1, then Step 2. The old plugin was called "Second Reader: Promote Candidates"; Metalogue is a separate plugin. |
+| Your import command isn't in the Command Palette | Type **Metalogue** in the Command Palette to see its commands. If none are named after your import format, your format didn't carry over: set it up again with step 4e in [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md). |
+| Every Zotero command appears twice | Zotero Integration or the old Promote Candidates plugin is still on — Step 3. |
+| No highlighter icon at the top-right of the note | That icon only appears in literature notes made by the import command (they have a `citekey:` line at the top). Also check Metalogue is version 4.0.0 or higher. |
 | Clicking sync brings in no quotes | Check that Zotero is open, that you highlighted in **Zotero's** reader (not Preview or Adobe), and that your template is updated: run **Metalogue: Update literature-note template** from the Command Palette (it tells you if it's already up to date). |
 | Still no quotes, and "Update literature-note template" says it's up to date | Your import format may point at a different template file. Download the current template yourself: open [this page](https://github.com/kevinmil54/obsidian-metalogue/blob/main/Templates/Literature%20Note%20Template%20-%20Zotero%20Import.md), click **Download raw file**, and put it in your vault's Templates folder in place of the old one (right-click the Templates folder in Obsidian → **Reveal in Finder** / **Show in system explorer** to find it). Then check Settings → Metalogue → Import Formats points at that file. |
 | A message says the note "has no citekey in its frontmatter" | The note wasn't created by the import command. Sync only works in notes that have a `citekey:` line at the top. |
