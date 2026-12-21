@@ -58,8 +58,13 @@ University of Chicago Press.)
 
 ## Guides
 
+Try it first: the [Metalogue sample vault](https://github.com/kevinmil54/metalogue-sample-vault)
+is a ready-made vault with a four-week sample course, eight openly licensed
+readings and their Zotero collection, and Metalogue already installed.
+
 Students' setup instructions: [STUDENT-SETUP-GUIDE.md](STUDENT-SETUP-GUIDE.md).
-Students upgrading from 1.x: [UPDATING.md](UPDATING.md).
+Upgrading from Writer's Cabin, Second Reader or the 1.x plugins:
+[UPDATING.md](UPDATING.md).
 
 Desktop only (macOS, Windows, Linux) — Zotero import talks to the Zotero
 desktop app and runs a PDF helper, which Obsidian mobile can't do.
