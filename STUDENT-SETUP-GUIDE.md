@@ -330,6 +330,11 @@ Once setup is done, this is the whole routine per paper.
    format from step 4e). Search for the article by title or author and
    select it. Obsidian creates the note, pre-filled with title, authors,
    year, an **Open PDF** link, the Zotero link, and the full APA reference.
+   Under **Author information** it also adds the lead author, looked up in
+   free scholarly databases, with a confidence rating. Databases can mix up
+   people with similar names, so open the folded "Author info" box, follow a
+   link or two, and tick **I've checked the author information** once it
+   looks right.
    Make every class reading's note this way, and don't rename the note, so
    the syllabus can find it. In the starter vault, every class reading
    already has its literature note; open it from the syllabus instead.

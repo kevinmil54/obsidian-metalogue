@@ -433,6 +433,15 @@ export class ZoteroConnectorSettingsTab extends PluginSettingTab {
             },
           },
           {
+            name: 'Look up author information for new notes',
+            desc:
+              "When a paper is imported, look up its lead author in OpenAlex, ORCID and Wikidata " +
+              '(free scholarly databases; no account or AI). Fills the Author information section ' +
+              'with links, affiliation and a confidence rating to check, and creates a note for ' +
+              'the author in Authors/. Only the paper\'s DOI or title and the author\'s IDs are sent.',
+            control: { type: 'toggle', key: 'authorLookup' },
+          },
+          {
             name: 'Enable annotation concatenation',
             desc:
               "Annotations extracted from PDFs that begin with '+' will be appended to the previous " +

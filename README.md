@@ -7,6 +7,11 @@ the whole loop:
 
 - **Import a paper from Zotero** into a structured literature note (title,
   authors, citekey, APA reference).
+- **Look up who wrote it.** A new note's Author information section is
+  filled from free scholarly databases (OpenAlex, ORCID, Wikidata): the lead
+  author, their affiliation and links, a note for the author, and a
+  confidence rating with a box to tick once you've checked it. No account
+  or AI is needed.
 - **Sync highlights while you type.** Read in Zotero's PDF reader with the
   note open beside it; click the highlighter button at the top-right of the
   note (also in the left ribbon), or run
@@ -129,6 +134,17 @@ does a few things beyond reading and writing notes in your vault.
   will never download it. Before anything is installed, the download is checked
   against a SHA-256 checksum built into the plugin, and a file that does not
   match is discarded.
+
+- **Author lookup in free scholarly databases.** When a paper is imported
+  into a new note, Metalogue looks up its lead author (see
+  [Author lookup](#author-lookup)). It sends the paper's DOI (or, without
+  one, its title and year) to [OpenAlex](https://openalex.org), and the
+  author's ORCID or OpenAlex ID to [ORCID](https://orcid.org) and
+  [Wikidata](https://www.wikidata.org); with photos on, it downloads the
+  author's photo from Wikimedia Commons. No account or key is used, and
+  nothing from your notes is sent. Turn it off under Settings → Metalogue →
+  "Look up author information for new notes", or with
+  `{#- author-info: none -#}` in the template.
 
 The plugin makes no other network connections. It does not send your notes,
 highlights or reading activity anywhere, and it collects no usage data.
@@ -382,9 +398,73 @@ The literature-note template starts with a few settings, written as template com
 ```
 
 - **reference-style** is the Zotero style used for `{{bibliography}}`, the "Reference" line. Use the style's ID as Zotero knows it, for example `apa`, `chicago-author-date` or `modern-language-association`; the style must be installed in Zotero. It takes priority over the import format's Bibliography Style. If you change it, also change the "(APA)" in the template's **Reference (APA):** label.
-- **author-info** is read by the separate author-information program (`add_author_info.py`), not by Metalogue itself: `none` adds nothing, `basic` adds the lead author's name, affiliation and links, and `photos` also adds a photo, dates and a Wikipedia link from Wikidata.
+- **author-info** decides what the [author lookup](#author-lookup) adds to a new note: `none` adds nothing, `basic` adds the lead author's name, affiliation and links, and `photos` also adds a photo from Wikimedia Commons. Without the setting, `basic` is used when the template has an "## Author information" section. The standalone `add_author_info.py` reads the same setting.
+- **author-notes** is the folder for author notes, if not `Authors`, for example `{#- author-notes: People/Authors -#}`.
 
 Keep the dashes inside `{#-` and `-#}`; they stop the comments from leaving blank lines above the note's properties.
+
+## Author lookup
+
+When a paper is imported into a **new** note whose template has an empty
+`## Author information` section, Metalogue looks up the lead author before
+it creates the note. It uses only free databases that need no account, and
+no AI:
+
+1. **OpenAlex** finds the paper by its DOI. Without a DOI it searches by
+   title, and accepts a match only when the title is the same, the year is
+   within one and the first author's surname matches. The lead author is the
+   corresponding author when OpenAlex records one, otherwise the first
+   author. OpenAlex also gives the author's latest affiliation and field.
+2. **ORCID** is read through the ORCID iD that OpenAlex lists, for the
+   person's name and current employer.
+3. **Wikidata** is matched by ORCID iD or OpenAlex ID, never by name alone,
+   for a one-line description, dates, Wikipedia page and (with
+   `author-info: photos`) a photo.
+
+The section gets the lead author (linked to their author note), the other
+authors, the affiliation on the paper, an embed of the author note's
+"About" section, and a folded callout:
+
+```
+> [!info]- Author info: sources and confidence
+> - **Sources:** [OpenAlex](…), [ORCID](…), [Wikidata](…)
+> - **Confidence:** High. OpenAlex found the paper by the paper's DOI, and ORCID agrees on the person.
+> - **Gathered by:** Metalogue, 2026-12-21, from free scholarly databases (no AI).
+> - [ ] I've checked the author information in this note
+```
+
+Confidence is rated from how many independent records identify the person:
+
+| Rating | When |
+|---|---|
+| High | OpenAlex matched the paper, and ORCID or Wikidata agrees on the person |
+| Medium | Only OpenAlex matched the paper and its author |
+| Low | No database matched (only the name from Zotero is shown), the lookup failed, or ORCID's surname differs from OpenAlex's |
+
+The rating is also written to the note's `author-confidence` property, with
+`author-checked: false`, so a Bases or Dataview table can list the notes
+still to check. Ticking or unticking the box updates `author-checked`. Databases make mistakes, especially with common names, so
+the box asks the student to look.
+
+Author notes go in `Authors/` (or the template's `author-notes` folder), one
+per person, matched by ORCID, OpenAlex or Wikidata ID and then by name or
+alias. A new author note has the IDs, `affiliation`, `confidence` and
+`verified: false` as properties, and the details between
+`%% author-info start %%` and `%% author-info end %%`. An existing author
+note is only completed: if it still says *No details found yet.*, that
+block is filled, and missing ID properties are added. Nothing else in it is
+changed.
+
+The lookup never edits a note that already exists, and leaves an Author
+information section alone once anything is written in it. If the network
+is down, the note still gets the lead author's name from Zotero, rated Low.
+Each request gives up after 12 seconds. The generated lines don't count as
+the student's own writing for the progress colors on syllabus links; a
+ticked box does.
+
+The logic is in `src/authorLookupCore.ts` (no Obsidian imports, covered by
+`authorLookup.test.ts`); `src/authorLookup.ts` does the network and vault
+work.
 
 ## Template upgrades
 

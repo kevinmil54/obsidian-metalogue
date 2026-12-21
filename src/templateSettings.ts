@@ -6,12 +6,14 @@
 // The template engine drops comments, so these never appear in notes. The
 // dashes trim the line break after each one, so the note's properties still
 // start on its first line. Metalogue reads reference-style when it
-// imports a paper; author-info is read by the separate author-information
-// program (add_author_info.py).
+// imports a paper. author-info (and author-notes, the folder for author
+// notes) decide what the author lookup adds to a new note (authorLookup.ts);
+// the standalone add_author_info.py reads the same settings.
 
 export interface TemplateSettings {
   referenceStyle?: string;
   authorInfo?: 'none' | 'basic' | 'photos';
+  authorNotes?: string;
 }
 
 const SETTING = /\{#-?\s*([a-z][\w-]*)\s*:\s*([^#\n]*?)\s*-?#\}/gi;
@@ -29,6 +31,7 @@ export function readTemplateSettings(template: string | null | undefined): Templ
       const v = value.toLowerCase();
       if (v === 'none' || v === 'basic' || v === 'photos') out.authorInfo = v;
     }
+    if (key === 'author-notes') out.authorNotes = value.replace(/^\/+|\/+$/g, '');
   }
   return out;
 }

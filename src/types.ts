@@ -79,6 +79,9 @@ export interface ZoteroConnectorSettings extends PromoteSettings, SynthesisSetti
   exportFormats: ExportFormat[];
   noteImportFolder: string;
   openNoteAfterImport: boolean;
+  // Look up a new literature note's lead author in OpenAlex, ORCID and
+  // Wikidata (free, no account). On unless turned off.
+  authorLookup?: boolean;
   pdfExportImageDPI?: number;
   pdfExportImageFormat?: string;
   pdfExportImageOCR?: boolean;

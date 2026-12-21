@@ -72,6 +72,7 @@ import {
   ZoteroConnectorSettings,
 } from './types';
 import { getApp, setApp } from './appRef';
+import { authorCheckedBox } from './authorLookupCore';
 
 const SYNC_BUTTON_LABEL = 'Sync Zotero highlights into this note';
 
@@ -114,6 +115,7 @@ const DEFAULT_SETTINGS: ZoteroConnectorSettings = {
   exportFormats: [],
   citeSuggestTemplate: '[[{{citekey}}]]',
   openNoteAfterImport: false,
+  authorLookup: true,
   whichNotesToOpenAfterImport: 'first-imported-note',
 };
 
@@ -353,6 +355,23 @@ export default class ZoteroConnector extends Plugin {
         void this.activateDataExplorer();
       },
     });
+
+    // Ticking "I've checked the author information" in a literature note
+    // sets its author-checked property, so tables of notes still to check
+    // can use it.
+    this.registerEvent(
+      this.app.metadataCache.on('changed', (file, data, cache) => {
+        const prop = cache?.frontmatter?.['author-checked'];
+        if (prop === undefined) return;
+        const box = authorCheckedBox(data);
+        if (box === null || box === (prop === true || prop === 'true')) return;
+        void this.app.fileManager
+          .processFrontMatter(file, (fm) => {
+            fm['author-checked'] = box;
+          })
+          .catch((e) => console.error('Metalogue: could not update author-checked', e));
+      })
+    );
 
     this.registerEvent(
       this.app.vault.on('modify', (file) => {
