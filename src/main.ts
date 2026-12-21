@@ -114,6 +114,7 @@ const DEFAULT_SETTINGS: ZoteroConnectorSettings = {
   exportFormats: [],
   citeSuggestTemplate: '[[{{citekey}}]]',
   openNoteAfterImport: false,
+  authorLookup: true,
   whichNotesToOpenAfterImport: 'first-imported-note',
 };
 

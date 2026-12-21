@@ -40,7 +40,12 @@ function escapeRegExp(s: string) {
 // Lines the author-information tool writes under "## Author information".
 // They are generated, not typed, so they never count as the student's work.
 const AUTHOR_INFO_LINES = [
-  /^- \*\*(Lead author|Born–died|Born|About \(Wikidata\)|Affiliation on this paper|Links):\*\*/,
+  /^- \*\*(Lead author|Other authors|Born–died|Born|About \(Wikidata\)|Affiliation on this paper|Links):\*\*/,
+  // The "Author info: sources and confidence" callout. A ticked box is the
+  // student's own work, so only the unticked one is generated.
+  /^> \[!info\]-? Author info: sources and confidence/,
+  /^> - \*\*(Sources|Confidence|Gathered by):\*\*/,
+  /^> - \[ \] I've checked the author information/,
   /^!\[\[Attachments\/Authors\//,
   /^\*Photo: /,
   /^!\[\[[^\]]+#About\]\]$/,

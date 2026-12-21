@@ -11,6 +11,7 @@ import path from 'path';
 import { moment, type Moment } from '../moment';
 import { DEFAULT_CSL_STYLE } from '../defaultFormats';
 import { readTemplateSettings } from '../templateSettings';
+import { addAuthorInfo } from '../authorLookup';
 
 import { doesEXEExist, getVaultRoot } from '../helpers';
 import {
@@ -727,8 +728,9 @@ export async function exportToMarkdown(
   const templateText = exportFormat.templatePath
     ? await loadTemplate('Import', exportFormat.templatePath)
     : null;
+  const templateSettings = readTemplateSettings(templateText);
   const cslStyle =
-    readTemplateSettings(templateText).referenceStyle ||
+    templateSettings.referenceStyle ||
     exportFormat.cslStyle ||
     DEFAULT_CSL_STYLE;
 
@@ -949,8 +951,14 @@ export async function exportToMarkdown(
           );
         }
       } else {
+        // A new note: look up its lead author first, so the note is
+        // created complete and never edited under the student's cursor.
+        const withAuthor = await addAuthorInfo(rendered, item, {
+          enabled: settings.authorLookup !== false,
+          template: templateSettings,
+        });
         await mkMDDir(markdownPath);
-        await getApp().vault.create(markdownPath, rendered);
+        await getApp().vault.create(markdownPath, withAuthor);
       }
 
       createdOrUpdatedMarkdownFiles.push(markdownPath);
