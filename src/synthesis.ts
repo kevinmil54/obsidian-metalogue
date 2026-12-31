@@ -6,18 +6,35 @@ import { errorMessage } from './errors';
  * `topics:` property. When a topic reaches the minimum number of permanent
  * notes and has no synthesis note, a note is created for it. Each synthesis
  * note's "Permanent notes not yet used" list is kept current inside a
- * marked block; nothing else in the note is ever changed. The list holds the
+ * marked block, and its `topics:` property is kept matching its `topic:`;
+ * nothing else in the note is ever changed. The list holds the
  * permanent notes the synthesis note doesn't link to yet, so it shrinks as the
  * student cites notes in their own writing.
  *
  * Only synthesis notes that already have the marked block are refreshed
  * automatically. A note the student wrote without it is left alone until
  * they run "Add or refresh the permanent-notes list in this note".
+ *
+ * Obsidian's index can miss notes or hold old properties for them, for example
+ * while many files are being changed by another program. So the index may add a
+ * note to a list, but a note only leaves one after its file has been checked.
  */
 
-import { App, Editor, FuzzySuggestModal, Notice, Plugin, TAbstractFile, TFile, debounce, normalizePath } from 'obsidian';
+import {
+  App,
+  Editor,
+  FuzzySuggestModal,
+  Notice,
+  Plugin,
+  TAbstractFile,
+  TFile,
+  debounce,
+  getFrontMatterInfo,
+  normalizePath,
+  parseYaml,
+} from 'obsidian';
 
-import { ensureFolder, sanitizeFilename } from './promote';
+import { PromoteSettings, ensureFolder, sanitizeFilename } from './promote';
 import {
   NOTES_HEADING,
   TopicNote,
@@ -28,11 +45,14 @@ import {
   fillSynthesisTemplate,
   groupByTopic,
   hasNotesBlock,
+  linkedNames,
+  listedNotes,
   orderForProject,
   synthesisTitle,
   topicsToCreate,
   unusedNotes,
   withNotesBlock,
+  withTopics,
 } from './synthesisCore';
 
 const PERMANENT_NOTE_TAG = 'permanent-note';
@@ -58,6 +78,29 @@ function asList(value: unknown): unknown[] {
   return Array.isArray(value) ? value : value ? [value] : [];
 }
 
+type Frontmatter = Record<string, unknown>;
+
+function topicsIn(fm: Frontmatter | null | undefined): string[] {
+  return asList(fm?.topics).flatMap((t) => String(t).split(',')).map((t) => t.trim());
+}
+
+function isPermanentNote(fm: Frontmatter | null | undefined): boolean {
+  return asList(fm?.tags).some((t) => String(t).toLowerCase() === PERMANENT_NOTE_TAG);
+}
+
+// The properties written in a note's text, or null when they can't be read.
+function parseFrontmatter(text: string): Frontmatter | null {
+  const info = getFrontMatterInfo(text);
+  if (!info.exists) return {};
+  try {
+    const fm: unknown = parseYaml(info.frontmatter);
+    if (fm === null || fm === undefined) return {};
+    return typeof fm === 'object' ? (fm as Frontmatter) : null;
+  } catch {
+    return null;
+  }
+}
+
 class NotePicker extends FuzzySuggestModal<TopicNote> {
   constructor(app: App, private notes: TopicNote[], private choose: (n: TopicNote) => void) {
     super(app);
@@ -76,6 +119,7 @@ class NotePicker extends FuzzySuggestModal<TopicNote> {
 
 export class Synthesizer {
   private running = false;
+  private runAgain = false;
   private pendingTopics = new Set<string>();
   private run = debounce(() => this.runPass(), 1500, true);
   // Synthesis notes the student has edited: their list is refreshed once they
@@ -85,7 +129,7 @@ export class Synthesizer {
 
   constructor(
     private plugin: Plugin,
-    private settings: () => SynthesisSettings,
+    private settings: () => SynthesisSettings & Pick<PromoteSettings, 'newNoteFolder'>,
     private save: () => Promise<void>
   ) {}
 
@@ -207,15 +251,11 @@ export class Synthesizer {
   // --- reading the vault ---------------------------------------------------
 
   private isPermanent(file: TFile): boolean {
-    const cache = this.plugin.app.metadataCache.getFileCache(file);
-    const tags = asList(cache?.frontmatter?.tags);
-    return tags.some((t) => String(t).toLowerCase() === PERMANENT_NOTE_TAG);
+    return isPermanentNote(this.plugin.app.metadataCache.getFileCache(file)?.frontmatter);
   }
 
   private topicsOf(file: TFile): string[] {
-    const cache = this.plugin.app.metadataCache.getFileCache(file);
-    const raw: unknown = cache?.frontmatter?.topics;
-    return asList(raw).flatMap((t) => String(t).split(',')).map((t) => t.trim());
+    return topicsIn(this.plugin.app.metadataCache.getFileCache(file)?.frontmatter);
   }
 
   private permanentNotes(): TopicNote[] {
@@ -289,7 +329,11 @@ export class Synthesizer {
   }
 
   private async runPass() {
-    if (this.running) return;
+    if (this.running) {
+      // Something changed during a pass, which may have read it too early.
+      this.runAgain = true;
+      return;
+    }
     this.running = true;
     try {
       const only = new Set(this.pendingTopics);
@@ -305,6 +349,10 @@ export class Synthesizer {
       console.error('Metalogue synthesis:', e);
     } finally {
       this.running = false;
+      if (this.runAgain) {
+        this.runAgain = false;
+        this.run();
+      }
     }
   }
 
@@ -370,6 +418,8 @@ export class Synthesizer {
     if (body === null) body = builtInSynthesisBody(topic, noteTitle, today);
 
     body = dropNotesQuery(body);
+    const fm = parseFrontmatter(body);
+    if (fm) body = withTopics(body, topic, fm.topics);
     body = withNotesBlock(body, blockForText(notes, body));
     return await app.vault.create(path, body);
   }
@@ -386,7 +436,7 @@ export class Synthesizer {
     const groups = groupByTopic(this.permanentNotes());
     for (const [key, file] of this.synthesisNotes()) {
       const group = groups.get(key);
-      await this.refreshFile(file, group ? group.notes : [], false);
+      await this.refreshFile(file, group ? group.notes : [], false).catch(console.error);
     }
   }
 
@@ -398,14 +448,81 @@ export class Synthesizer {
   }
 
   private async refreshFile(file: TFile, notes: TopicNote[], force: boolean): Promise<boolean> {
+    const topic = this.topicOf(file);
+    const kept = await this.wronglyMissing(await this.plugin.app.vault.read(file), topic, notes);
+    const all = [...notes, ...kept].sort((a, b) => a.name.localeCompare(b.name));
     let changed = false;
     await this.plugin.app.vault.process(file, (text) => {
       if (!force && !hasNotesBlock(text)) return text;
-      const next = withNotesBlock(text, blockForText(notes, text));
+      // The index has an older topic for this note than the note itself. Wait:
+      // the note is refreshed again when the index catches up.
+      const fm = parseFrontmatter(text);
+      if (!fm || String(fm.topic ?? '').trim() !== topic) return text;
+      const next = withTopics(withNotesBlock(text, blockForText(all, text)), topic, fm.topics);
       changed = next !== text;
       return next;
     });
     return changed;
+  }
+
+  // Notes the list holds now that the index no longer gives for this topic,
+  // though their files say they still belong.
+  private async wronglyMissing(text: string, topic: string, notes: TopicNote[]): Promise<TopicNote[]> {
+    const found = new Set(notes.map((n) => n.name.toLowerCase()));
+    const cited = linkedNames(withNotesBlock(text, ''));
+    const out: TopicNote[] = [];
+    let folders: string[] | null = null;
+    for (const listed of listedNotes(text)) {
+      const key = listed.name.toLowerCase();
+      if (found.has(key) || cited.has(key)) continue;
+      found.add(key);
+      if (!folders) folders = this.permanentFolders();
+      for (const path of await this.pathsNamed(listed.name, folders)) {
+        const fm = await this.frontmatterOnDisk(path);
+        // A file that exists but can't be read is no reason to drop the note.
+        const belongs =
+          !fm ||
+          (isPermanentNote(fm) &&
+            groupByTopic([{ path, name: listed.name, topics: topicsIn(fm) }]).has(topic.toLowerCase()));
+        if (!belongs) continue;
+        const title = typeof fm?.title === 'string' ? fm.title : listed.title;
+        out.push({ path, name: listed.name, title, topics: [topic] });
+        break;
+      }
+    }
+    return out;
+  }
+
+  // Folders to look in for a permanent note the index has lost altogether.
+  private permanentFolders(): string[] {
+    const folders = new Set(
+      this.allPermanentNotes().map((n) => n.path.split('/').slice(0, -1).join('/'))
+    );
+    const { newNoteFolder } = this.settings();
+    if (newNoteFolder) folders.add(normalizePath(newNoteFolder));
+    return Array.from(folders);
+  }
+
+  private async pathsNamed(name: string, folders: string[]): Promise<string[]> {
+    const { vault } = this.plugin.app;
+    const paths = new Set(
+      vault
+        .getMarkdownFiles()
+        .filter((f) => f.basename.toLowerCase() === name.toLowerCase())
+        .map((f) => f.path)
+    );
+    for (const folder of folders) paths.add(folder ? `${folder}/${name}.md` : `${name}.md`);
+    const out: string[] = [];
+    for (const path of paths) if (await vault.adapter.exists(path)) out.push(path);
+    return out;
+  }
+
+  private async frontmatterOnDisk(path: string): Promise<Frontmatter | null> {
+    try {
+      return parseFrontmatter(await this.plugin.app.vault.adapter.read(path));
+    } catch {
+      return null;
+    }
   }
 }
 
