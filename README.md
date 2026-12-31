@@ -343,8 +343,9 @@ A synthesis note collects all the permanent notes on a given topic, which
 can then be organized to create a note containing what you know on that
 topic. Metalogue creates the note and keeps one list in it:
 the permanent notes on the topic that the note does not link to yet. As you
-cite a permanent note in your own writing, it leaves the list. Everything
-else in the note is yours and is never changed or reordered.
+cite a permanent note in your own writing, it leaves the list. Metalogue also
+keeps the note's `topics:` property matching its `topic:`. Everything else in
+the note is yours and is never changed or reordered.
 
 - A permanent note is one tagged `permanent-note`; its topics are its
   `topics:` property (a list, or comma-separated text).
@@ -355,6 +356,11 @@ else in the note is yours and is never changed or reordered.
   startup, and a note you delete is not made again automatically.
 - A synthesis note is any note in the synthesis folder, or with
   `type: synthesis`, whose `topic:` property names the topic (case ignored).
+- The note's `topics:` property is kept matching `topic:`, so the note shows
+  up when you filter by `topics`. If `topics:` is missing or has one value, it
+  is set to the topic. If you have listed several, the topic is added when it
+  isn't there and yours are kept. Topics are not copied from the permanent
+  notes. This happens when the list below is refreshed.
 - New notes use the template at the synthesis template path (default
   `Templates/Synthesis Note Template.md`). `{{title}}`, `{{date}}` and
   `{{topic}}` are filled in, as are the Templater title, date and topic
@@ -371,6 +377,10 @@ else in the note is yours and is never changed or reordered.
   to the permanent note counts, whether plain, aliased or to a heading.
   Only notes that already have the markers are refreshed on their own; a
   synthesis note you wrote yourself is left alone.
+- A permanent note leaves the list only when you link it, or when its own file
+  shows that it was deleted, no longer has the topic or is no longer tagged
+  `permanent-note`. If Obsidian's index is incomplete, which can happen when
+  another program changes many files, the list keeps its entries.
 - Each entry is shown with the permanent note's full `title:` as the link
   text, so a long claim whose file name was shortened is still readable.
 - Commands: **Create synthesis notes for topics with enough permanent notes**

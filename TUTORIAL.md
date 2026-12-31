@@ -68,7 +68,7 @@ A line that is already a link is not promoted again. If you type more after the 
 Once you have enough permanent notes on one topic (default 4), the plugin creates a **synthesis note** for that topic in `Synthesis notes/` and keeps one list in it: the permanent notes on that topic **that you haven't linked yet**.
 
 - Permanent notes are tagged `permanent-note`; their topics are the `topics:` property.
-- The list sits between `%% begin synthesis-notes %%` and `%% end synthesis-notes %%`. Everything outside it is yours.
+- The list sits between `%% begin synthesis-notes %%` and `%% end synthesis-notes %%`. Everything outside it is yours, except that the note's `topics:` property is kept matching its `topic:`.
 - As you cite a permanent note in your writing, it drops off the list.
 - **Cite a permanent note here** opens a search box of unlinked notes. It inserts a link at the cursor, using your selection as the link text if you have one. Give it a hotkey.
 - **Create synthesis notes for topics with enough permanent notes** catches older topics.

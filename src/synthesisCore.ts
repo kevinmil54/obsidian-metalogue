@@ -3,9 +3,9 @@
  *
  * A synthesis note gathers what a student thinks about one topic. The plugin
  * creates the note when enough permanent notes share a topic, and keeps one
- * block inside it up to date: the list of those permanent notes. Everything
- * else in a synthesis note is the student's own writing, and nothing here
- * ever changes it.
+ * block inside it up to date: the list of those permanent notes. It also keeps
+ * the `topics:` property matching `topic:`. Everything else in a synthesis note
+ * is the student's own writing, and nothing here ever changes it.
  */
 
 import { carryOverTopics } from './promote';
@@ -156,6 +156,57 @@ const BLOCK_RE = new RegExp(
 
 export function hasNotesBlock(text: string): boolean {
   return BLOCK_RE.test(text);
+}
+
+// The notes the block lists now, with the title shown for each. Topics are not
+// recorded in the block, so they are empty.
+export function listedNotes(text: string): { name: string; title?: string }[] {
+  const block = BLOCK_RE.exec(text);
+  if (!block) return [];
+  return Array.from(block[0].matchAll(/^- \[\[([^\]|]+)(?:\|([^\]]*))?\]\]\s*$/gm)).map((m) => ({
+    name: m[1].trim(),
+    title: m[2],
+  }));
+}
+
+function yamlListItem(topic: string): string {
+  return /^\p{L}[\p{L}\p{N} _/-]*$/u.test(topic) ? topic : JSON.stringify(topic);
+}
+
+// Returns the text with its `topics:` property matching `topic`, so a synthesis
+// note turns up when notes are filtered by topics. `current` is the parsed
+// value of `topics:` now (undefined when there is none). A single value follows
+// `topic`, so renaming the topic doesn't leave the old one behind; in a longer
+// list, which someone wrote by hand, the topic is added and nothing is removed.
+export function withTopics(text: string, topic: string, current: unknown): string {
+  const [wanted] = carryOverTopics([topic]);
+  if (!wanted) return text;
+  const have = carryOverTopics(current);
+  if (have.some((t) => t.toLowerCase() === wanted.toLowerCase())) return text;
+  const topics = have.length > 1 ? [wanted, ...have] : [wanted];
+
+  const fm = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!fm) return text;
+  const lines = fm[1].split('\n');
+  const eol = /\r\n/.test(fm[0]) ? '\r' : '';
+  // The line after a property's value, which may run over indented or "- " lines.
+  const endOf = (at: number) => {
+    let end = at + 1;
+    while (end < lines.length && /^(\s+\S|-(\s|$))/.test(lines[end])) end++;
+    return end;
+  };
+  const topicsAt = lines.findIndex((l) => /^topics\s*:/.test(l));
+  // Present but written in a way this can't find: leave it rather than add a second.
+  if (topicsAt < 0 && current !== undefined) return text;
+  const topicAt = lines.findIndex((l) => /^topic\s*:/.test(l));
+  const from = topicsAt >= 0 ? topicsAt : topicAt >= 0 ? endOf(topicAt) : lines.length;
+  const to = topicsAt >= 0 ? endOf(topicsAt) : from;
+  // The last line's line ending is outside the matched frontmatter.
+  if (from === lines.length && eol) lines[from - 1] += eol;
+  const atEnd = to >= lines.length;
+  lines.splice(from, to - from, `topics: [${topics.map(yamlListItem).join(', ')}]${atEnd ? '' : eol}`);
+  const start = text.indexOf('\n') + 1;
+  return text.slice(0, start) + lines.join('\n') + text.slice(start + fm[1].length);
 }
 
 // Returns the text with the block replaced, or with a new block placed under
